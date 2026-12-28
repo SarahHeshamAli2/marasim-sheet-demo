@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>جدول توزيع المقاعد</title>
-<meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="logo.png">
+<meta name="claude:search" content="Arabic right-to-left demo of the Marasim VIP guest seating sheet, filling the page and feeling like Excel: ribbon, cell name box, formula bar and column letters. People recall guests from the guest list, paste rows above or below a guest, pick block, row and seat from dropdowns, approve and undo. Green platform theme, 20 sample guests and ten empty rows.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
 <style>
@@ -75,7 +74,8 @@ revo-grid revogr-header .header-rgRow{height:50px!important}revo-grid .rgHeaderC
 revo-grid .rgCell{direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 revo-grid .c{text-align:center}revo-grid .num{direction:ltr;text-align:right}
 revo-grid .blank{background:#fff8dc}revo-grid .fresh{background:var(--brand-100)}
-#pasteMenu{position:fixed;z-index:40;width:250px;padding:6px;border:1px solid #c9ced3;border-radius:10px;background:#fff;box-shadow:0 10px 30px #0003}#pasteMenu b{display:block;padding:6px 10px;font-size:12px;font-weight:600;color:#667380}#pasteMenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 10px;border-radius:7px;text-align:start}#pasteMenu button:is(:hover,:focus){background:var(--brand-50);outline:0}#pasteMenu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pasteMenu svg{color:var(--brand-700)}#where{width:100%;min-height:44px;margin-top:10px;padding:0 10px;border:1px solid var(--border);border-radius:11px;background:#fff}
+#pasteMenu{position:fixed;z-index:40;width:250px;padding:6px;border:1px solid #c9ced3;border-radius:10px;background:#fff;box-shadow:0 10px 30px #0003}#pasteMenu b{display:block;padding:6px 10px;font-size:12px;font-weight:600;color:#667380}#pasteMenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 10px;border-radius:7px;text-align:start}#pasteMenu button:is(:hover,:focus){background:var(--brand-50);outline:0}#pasteMenu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pasteMenu svg{color:var(--brand-700)}#askR{display:grid;gap:6px}#askR .pickS{margin:0 0 8px}
+:is(#where,.pickS){width:100%;min-height:44px;margin-top:10px;padding:0 10px;border:1px solid var(--border);border-radius:11px;background:#fff}
 revo-grid .pick{cursor:pointer}revo-grid .pick::after{content:"";float:left;width:7px;height:7px;margin-top:9px;border:solid #8a96a3;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 revo-grid.wrap .rgCell{white-space:normal!important;line-height:1.4!important;padding-block:5px!important}
 .st{display:block;height:22px;margin:4px auto;border-radius:99px;font-size:12px;line-height:22px;font-weight:500;text-align:center;width:88px;padding:0}.st.ap{background:#dcfce7;color:#166534}.st.go{border-radius:7px;background:var(--brand);color:var(--primary-foreground)}.st.no{color:#8a96a3}
@@ -111,6 +111,7 @@ dialog :is(input:not([type=checkbox]),textarea){width:100%;min-height:44px;paddi
 <dialog id="dCols"><h2>الأعمدة الإضافية</h2><p>أعد تسمية عمود أو أضف عمودًا جديدًا.</p><div id="cols"></div><div class="foot"><button class="btn" id="colAdd" style="margin-inline-end:auto">عمود جديد</button><button class="btn" data-x>إلغاء</button><button class="btn pri" id="colGo">حفظ التغييرات</button></div></dialog>
 <dialog id="dTheme"><h2>لون المنصة</h2><p>نفس الألوان السريعة في صفحة الإعدادات.</p><div id="swatch"></div><div class="foot"><span style="flex:1"></span><button class="btn pri" data-x>تم</button></div></dialog>
 <div id="pasteMenu" role="menu" aria-label="خيارات اللصق" hidden><b id="pmT"></b><button role="menuitem" data-p="down"><svg class="i"><use href="#i-arrow-down-to-line"/></svg><span id="pmDown"></span></button><button role="menuitem" data-p="up"><svg class="i"><use href="#i-arrow-up-to-line"/></svg><span id="pmUp"></span></button><button role="menuitem" data-p="over"><svg class="i"><use href="#i-replace"/></svg><span>استبدال الخلايا المحددة</span></button></div>
+<dialog id="dAsk"><form method="dialog"><h2 id="askT"></h2><p id="askP" style="margin:4px 0 12px;color:var(--muted-foreground)"></p><div id="askR"><label for="reason" style="font-weight:500">السبب *</label><select id="reason" class="pickS"><option>أخرى</option><option>رفض</option><option>لم يحضر</option><option>تم استبداله</option></select><label for="reasonN" style="font-weight:500">ملاحظات (اختياري)</label><textarea id="reasonN" rows="2" placeholder="أضف أي ملاحظات ذات صلة…"></textarea></div><div class="foot"><span style="flex:1"></span><button class="btn" value="">إلغاء</button><button class="btn pri" id="askGo" value="ok" autofocus></button></div></form></dialog>
 <input type="file" id="file" accept=".csv,.xlsx,.xls" hidden aria-label="ملف الضيوف">
 <div id="toast" role="status"><svg class="i"><use href="#i-circle-check-big"/></svg><span></span></div>
 
@@ -197,7 +198,7 @@ function after(){draw();$('bUndo').disabled=!undo.length;$('bRedo').disabled=!re
  $('cAll').textContent=`(${filled(rows)})`;bar()}
 
 // ---------- edits ----------
-function commit(ch){const done=[],set=(m,p,v)=>{if(m[p]===v)return;done.push({m,p,o:m[p],v});m[p]=v},touched=new Set;let bad='';
+function commit(ch){const done=[],set=(m,p,v)=>{if(m[p]===v)return;done.push({m,p,o:m[p],v,was:start.get(m)=='approved'});m[p]=v},start=new Map(ch.map(({m})=>[m,m.status]));const touched=new Set;let bad='';
  for(const{m,p,v}of ch){let x=String(v??'').trim();if(p=='status')continue;
   if(place[p]){x=p=='block'?x.replace(/^(ال)?بلوك\s*/,''):digits(x).toUpperCase();if(x&&!place[p].includes(x)){bad=`«${x}» غير موجود في توزيع القاعة.`;continue}touched.add(m)}
   if(p=='inv'){x=digits(x);if(x&&!/^\d+$/.test(x)){bad='يجب أن يكون عدد الدعوات عددًا صحيحًا لا يقل عن صفر.';continue}}
@@ -206,12 +207,22 @@ function commit(ch){const done=[],set=(m,p,v)=>{if(m[p]===v)return;done.push({m,
   if(done.some(d=>d.m==m&&d.p in place))set(m,'status',key(m)?'pending':'')}
  if(done.length){undo.push({c:done});redo=[]}redraw();if(bad)toast(bad);return done.length}
 function setRows(next){undo.push({a:rows,b:next});redo=[];rows=next;show()}
-function step(from,to,back){const e=from.pop();if(!e)return;to.push(e);if(e.c){for(const x of back?[...e.c].reverse():e.c)x.m[x.p]=back?x.o:x.v;redraw()}else{rows=back?e.a:e.b;show()}}
-function approve(l){if(l.some(m=>!m.name))return toast('اكتب اسم الضيف أولًا');undo.push({c:l.map(m=>({m,p:'status',o:m.status,v:'approved'}))});redo=[];l.forEach(m=>m.status='approved');g.refresh('rgRow');after();toast(l.length==1?`تم اعتماد مقعد ${l[0].name}`:`تم اعتماد ${nS(l.length)}`)}
-$('bAll').onclick=()=>approve(rows.filter(r=>r.status=='pending'&&r.name));
-g.addEventListener('beforeedit',e=>{e.preventDefault();const{model:m,prop:p,val:v}=e.detail;if(v===undefined||p=='status')return;const ch=[{m,p,v}];
+const settled=x=>x.m.status=='approved'&&(x.p in place||x.p=='status');
+function step(from,to,back){const e=from.pop();if(!e)return;to.push(e);let kept=0;
+ if(e.c){for(const x of back?[...e.c].reverse():e.c)if(settled(x)&&!x.was)kept++;else{const v=back?x.o:x.v;x.m[x.p]=x.p=='status'&&v=='approved'?'pending':v}redraw()}
+ else{const next=back?e.a:e.b,now=new Set(rows),then=new Set(next),stay=rows.filter(m=>!then.has(m)&&m.status=='approved'&&!(e.rel&&!back));
+  if(stay.length){kept=stay.length;rows=rows.filter(m=>then.has(m)||stay.includes(m))}else rows=next;
+  const taken=new Set(rows.filter(m=>now.has(m)).map(key));for(const m of rows)if(!now.has(m)&&key(m)){if(taken.has(key(m))){m.seat='';m.status=''}else if(m.status=='approved')m.status='pending'}
+  show()}
+ if(kept)toast('المقاعد المعتمدة لا يشملها التراجع')}
+// approval is a recorded decision, so it never enters the undo history
+function approve(l){if(l.some(m=>!m.name))return toast('اكتب اسم الضيف أولًا');l.forEach(m=>m.status='approved');redraw();toast(l.length==1?`تم اعتماد مقعد ${l[0].name}`:`تم اعتماد ${nS(l.length)}`)}
+function ask(title,text,go,reason){$('askT').textContent=title;$('askP').textContent=text;$('askGo').textContent=go;$('askR').hidden=!reason;$('reason').selectedIndex=0;$('reasonN').value='';const d=$('dAsk');d.returnValue='';if(document.fullscreenElement)$('book').append(d);d.showModal();$('askGo').focus();return new Promise(y=>d.addEventListener('close',()=>y(d.returnValue=='ok'),{once:true}))}
+$('bAll').onclick=async()=>{const l=rows.filter(r=>r.status=='pending'&&r.name);if(await ask('هل تريد اعتماد جميع الحجوزات المعلقة؟',`سيتم اعتماد جميع الحجوزات المعلقة وعددها ${l.length}. هل تريد المتابعة؟`,'اعتماد الكل'))approve(l)};
+g.addEventListener('beforeedit',e=>{e.preventDefault();const{model:m,prop:p,val:v}=e.detail;if(v===undefined||p=='status')return;if(m.status=='approved'&&p in place&&!v)return release(m);const ch=[{m,p,v}];
  if(p=='block'&&v!==m.block)ch.push({m,p:'row',v:''},{m,p:'seat',v:''});if(p=='row'&&v!==m.row)ch.push({m,p:'seat',v:''});commit(ch)});
-g.addEventListener('beforerangeedit',e=>{e.preventDefault();const{data,models}=e.detail,ch=[];for(const i in data)for(const p in data[i])if(models[i])ch.push({m:models[i],p,v:data[i][p]});commit(ch)});
+async function release(m){if(await ask(`إخلاء مقعد ${m.name}`,`المقعد ${label(m)} معتمد. سيبقى الضيف في الجدول بدون مقعد.`,'إخلاء المقعد',1)){commit([{m,p:'block',v:''},{m,p:'row',v:''},{m,p:'seat',v:''}]);toast(`تم إخلاء المقعد. السبب: ${$('reason').value}`)}}
+g.addEventListener('beforerangeedit',e=>{e.preventDefault();const{data,models}=e.detail,ch=[];let held2=0;for(const i in data)for(const p in data[i])if(models[i]){if(models[i].status=='approved'&&p in place&&!data[i][p])held2++;else ch.push({m:models[i],p,v:data[i][p]})}commit(ch);if(held2)toast('المقعد المعتمد يُخلى من قائمة المقعد أو بحذف الصف')});
 // RevoGrid counts columns from the left even in RTL, so x is mirrored for paste, copy and focus
 const px=i=>allCols().length-1-i;
 g.addEventListener('beforecopyapply',e=>e.detail.data?.forEach?.(r=>r.reverse()));
@@ -256,7 +267,9 @@ function draw(){let on=0,w=0;for(const r of rows)if(key(r))r.status=='approved'?
 $('bUndo').onclick=()=>step(undo,redo,true);$('bRedo').onclick=()=>step(redo,undo,false);
 $('bRow').onclick=()=>{const m=blank(),i=sel?rows.indexOf(sel.m)+1:end();$('search').value='';setRows([...rows.slice(0,i),m,...rows.slice(i)]);focusRow(m)};
 let held=null;$('bDel').addEventListener('pointerdown',()=>{held=g.getSelectedRange()});
-$('bDel').onclick=async()=>{const s=await held;held=null;if(!sel)return toast('اختر خلية في الصف المطلوب حذفه أولًا');const vis=await g.getVisibleSource(),kill=new Set(s&&sel.y>=Math.min(s.y,s.y1)&&sel.y<=Math.max(s.y,s.y1)?vis.slice(Math.min(s.y,s.y1),Math.max(s.y,s.y1)+1):[sel.m]);setRows(rows.filter(r=>!kill.has(r)));toast(`تم حذف ${nR(kill.size)} من الجدول`)};
+$('bDel').onclick=async()=>{const s=await held;held=null;if(!sel)return toast('اختر خلية في الصف المطلوب حذفه أولًا');const vis=await g.getVisibleSource(),kill=new Set(s&&sel.y>=Math.min(s.y,s.y1)&&sel.y<=Math.max(s.y,s.y1)?vis.slice(Math.min(s.y,s.y1),Math.max(s.y,s.y1)+1):[sel.m]);const ok=[...kill].filter(r=>r.status=='approved'),n=kill.size;
+ if(ok.length&&!await ask(ok.length==1?`حذف ${ok[0].name}؟`:`حذف ${nR(n)}؟`,ok.length==1?`مقعده ${label(ok[0])} معتمد وسيتم إخلاؤه.`+(n>1?` وسيتم حذف ${nR(n)} إجمالًا.`:''):`منهم ${nS(ok.length)} معتمدة سيتم إخلاؤها، بسبب واحد للجميع.`,'إخلاء وحذف',1))return;
+ setRows(rows.filter(r=>!kill.has(r)));if(ok.length)undo.at(-1).rel=true;toast(`تم حذف ${nR(n)}${ok.length?`. سبب الإخلاء: ${$('reason').value}`:' من الجدول'}`)};
 $('bAuto').onclick=()=>{const used=new Set(rows.map(key)),free=R.flatMap(r=>[B[1],B[0],B[2]].flatMap(b=>S.map(s=>[b,r,s]))).filter(k=>!used.has(k.join(''))),ch=[],ks=[];for(const m of rows){if(!free.length)break;if(!m.name||key(m))continue;const k=free.shift();ks.push(k.join(''));ch.push({m,p:'block',v:k[0]},{m,p:'row',v:k[1]},{m,p:'seat',v:k[2]})}
  if(!ks.length)return toast('كل الضيوف لديهم مقاعد');commit(ch);toast(`تم تسكين ${nG(ks.length)}، بانتظار الاعتماد`)};
 $('bWrap').onclick=()=>{wrap=!wrap;g.classList.toggle('wrap',wrap);g.rowSize=wrap?50:30;$('bWrap').setAttribute('aria-pressed',wrap)};
