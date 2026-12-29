@@ -1,144 +1,1177 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
-<head>
-<meta charset="utf-8">
-<title>جدول توزيع المقاعد</title>
-<meta name="robots" content="noindex,nofollow">
-<link rel="icon" href="logo.png">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap">
-<style>
-/* Tokens copied from the platform's own index.css; --brand drives everything, as it does there. */
-:root{color-scheme:light;--brand:#0e8a57;--primary-foreground:#fff;--background:#f8fafc;--foreground:#10231a;--card:#fff;--muted:#f1f5f9;--muted-foreground:#475569;--border:#e2e8f0;--radius:.875rem;
---brand-50:color-mix(in oklab,var(--brand) 12%,white);--brand-100:color-mix(in oklab,var(--brand) 22%,white);--brand-200:color-mix(in oklab,var(--brand) 40%,white);--brand-300:color-mix(in oklab,var(--brand) 60%,white);--brand-400:color-mix(in oklab,var(--brand) 80%,white);--brand-500:var(--brand);--brand-700:color-mix(in oklab,var(--brand) 76%,black);--brand-800:color-mix(in oklab,var(--brand) 60%,black);--brand-900:color-mix(in oklab,var(--brand) 38%,black);
---sidebar:color-mix(in oklab,var(--brand) 48%,black);--sidebar-accent:color-mix(in oklab,var(--brand) 64%,black)}
-*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html,body{height:100%}body{margin:0;background:var(--background);color:var(--foreground);font:14px/1.5 Geist,"Segoe UI",Tahoma,sans-serif;overflow:hidden}
-button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:0;background:none}
-svg.i{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-:focus-visible{outline:3px solid color-mix(in oklab,var(--brand) 50%,transparent);outline-offset:1px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 14px;border-radius:11px;font-weight:500;border:1px solid var(--border);background:var(--background)}.btn:hover{background:var(--muted)}
-.btn.pri{background:var(--brand);color:var(--primary-foreground);border-color:transparent}.btn.pri:hover{background:color-mix(in oklab,var(--brand) 85%,white)}.btn:disabled{opacity:.5;cursor:default}
-.badge{display:inline-flex;align-items:center;height:22px;padding:0 10px;border-radius:99px;font-size:12px;font-weight:500;white-space:nowrap}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-armchair" viewBox="0 0 24 24"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" /><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" /><path d="M5 18v2" /><path d="M19 18v2" /></symbol>
-<symbol id="i-arrow-down-to-line" viewBox="0 0 24 24"><path d="M12 17V3" /><path d="m6 11 6 6 6-6" /><path d="M19 21H5" /></symbol>
-<symbol id="i-arrow-up-to-line" viewBox="0 0 24 24"><path d="M5 3h14" /><path d="m18 13-6-6-6 6" /><path d="M12 7v14" /></symbol>
-<symbol id="i-between-horizontal-start" viewBox="0 0 24 24"><rect width="13" height="7" x="8" y="3" rx="1" /><path d="m2 9 3 3-3 3" /><rect width="13" height="7" x="8" y="14" rx="1" /></symbol>
-<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" /></symbol>
-<symbol id="i-circle-alert" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><line x1="12" x2="12" y1="8" y2="12" /><line x1="12" x2="12.01" y1="16" y2="16" /></symbol>
-<symbol id="i-circle-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /><path d="m16 9-5.5 5.5L8 12" /></symbol>
-<symbol id="i-circle-check-big" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335" /><path d="m9 11 3 3L22 4" /></symbol>
-<symbol id="i-clipboard-paste" viewBox="0 0 24 24"><path d="M12 14h8" /><path d="M16 4h2a2 2 0 0 1 2 2v2.37" /><path d="m17 17 3-3-3-3" /><path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" /><rect x="8" y="2" width="8" height="4" rx="1" /></symbol>
-<symbol id="i-columns-3" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="3" rx="2" /><path d="M9 3v18" /><path d="M15 3v18" /></symbol>
-<symbol id="i-file" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" /><path d="M14 2v5a1 1 0 0 0 1 1h5" /></symbol>
-<symbol id="i-grip" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1" /><circle cx="19" cy="5" r="1" /><circle cx="5" cy="5" r="1" /><circle cx="12" cy="12" r="1" /><circle cx="19" cy="12" r="1" /><circle cx="5" cy="12" r="1" /><circle cx="12" cy="19" r="1" /><circle cx="19" cy="19" r="1" /><circle cx="5" cy="19" r="1" /></symbol>
-<symbol id="i-hd" viewBox="0 0 24 24"><path d="M10 12H6" /><path d="M10 15V9" /><path d="M14 14.5a.5.5 0 0 0 .5.5h1a2.5 2.5 0 0 0 2.5-2.5v-1A2.5 2.5 0 0 0 15.5 9h-1a.5.5 0 0 0-.5.5z" /><path d="M6 15V9" /><rect x="2" y="5" width="20" height="14" rx="2" /></symbol>
-<symbol id="i-list" viewBox="0 0 24 24"><path d="M3 5h.01" /><path d="M3 12h.01" /><path d="M3 19h.01" /><path d="M8 5h13" /><path d="M8 12h13" /><path d="M8 19h13" /></symbol>
-<symbol id="i-maximize-2" viewBox="0 0 24 24"><path d="M15 3h6v6" /><path d="m21 3-7 7" /><path d="m3 21 7-7" /><path d="M9 21H3v-6" /></symbol>
-<symbol id="i-minimize-2" viewBox="0 0 24 24"><path d="m14 10 7-7" /><path d="M20 10h-6V4" /><path d="m3 21 7-7" /><path d="M4 14h6v6" /></symbol>
-<symbol id="i-option" viewBox="0 0 24 24"><path d="M14 3h7" /><path d="M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21" /></symbol>
-<symbol id="i-phone" viewBox="0 0 24 24"><path d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" /></symbol>
-<symbol id="i-replace" viewBox="0 0 24 24"><path d="M14 4a1 1 0 0 1 1-1" /><path d="M15 10a1 1 0 0 1-1-1" /><path d="M21 4a1 1 0 0 0-1-1" /><path d="M21 9a1 1 0 0 1-1 1" /><path d="m3 7 3 3 3-3" /><path d="M6 10V5a2 2 0 0 1 2-2h2" /><rect x="3" y="14" width="7" height="7" rx="1" /></symbol>
-<symbol id="i-ribbon" viewBox="0 0 24 24"><path d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" /><path d="m12 18 2.57-3.5" /><path d="M6.243 9.016a7 7 0 0 1 11.507-.009" /><path d="M9.35 14.53 12 11.22" /><path d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" /></symbol>
-<symbol id="i-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34" /><circle cx="11" cy="11" r="8" /></symbol>
-<symbol id="i-trash-2" viewBox="0 0 24 24"><path d="M10 11v6" /><path d="M14 11v6" /><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" /><path d="M3 6h18" /><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" /></symbol>
-<symbol id="i-triangle-alert" viewBox="0 0 24 24"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" /><path d="M12 9v4" /><path d="M12 17h.01" /></symbol>
-<symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 3v12" /><path d="m17 8-5-5-5 5" /><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /></symbol>
-<symbol id="i-user-round-plus" viewBox="0 0 24 24"><path d="M2 21a8 8 0 0 1 13.292-6" /><circle cx="10" cy="8" r="5" /><path d="M19 16v6" /><path d="M22 19h-6" /></symbol>
-<symbol id="i-user-round-x" viewBox="0 0 24 24"><path d="m16.5 16.5 5 5" /><path d="M2 21a8 8 0 0 1 11.531-7.18" /><path d="m21.5 16.5-5 5" /><circle cx="10" cy="8" r="5" /></symbol>
-<symbol id="i-wand-sparkles" viewBox="0 0 24 24"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" /><path d="m14 7 3 3" /><path d="M5 6v4" /><path d="M19 14v4" /><path d="M10 2v2" /><path d="M7 8H3" /><path d="M21 16h-4" /><path d="M11 3H9" /></symbol>
-<symbol id="i-wrap-text" viewBox="0 0 24 24"><path d="m16 16-3 3 3 3" /><path d="M3 12h14.5a1 1 0 0 1 0 7H13" /><path d="M3 19h6" /><path d="M3 5h18" /></symbol>
-<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+  <head>
+    <meta charset="utf-8" />
+    <title>جدول توزيع المقاعد</title>
+    <meta name="robots" content="noindex,nofollow" />
+    <link rel="icon" href="logo.png" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" />
+    <style>
+      /* Tokens copied from the platform's own index.css; --brand drives everything, as it does there. */
+      :root {
+        color-scheme: light;
+        --brand: #0e8a57;
+        --primary-foreground: #fff;
+        --background: #f8fafc;
+        --foreground: #10231a;
+        --card: #fff;
+        --muted: #f1f5f9;
+        --muted-foreground: #475569;
+        --border: #e2e8f0;
+        --radius: 0.875rem;
+        --brand-50: color-mix(in oklab, var(--brand) 12%, white);
+        --brand-100: color-mix(in oklab, var(--brand) 22%, white);
+        --brand-200: color-mix(in oklab, var(--brand) 40%, white);
+        --brand-300: color-mix(in oklab, var(--brand) 60%, white);
+        --brand-400: color-mix(in oklab, var(--brand) 80%, white);
+        --brand-500: var(--brand);
+        --brand-700: color-mix(in oklab, var(--brand) 76%, black);
+        --brand-800: color-mix(in oklab, var(--brand) 60%, black);
+        --brand-900: color-mix(in oklab, var(--brand) 38%, black);
+        --sidebar: color-mix(in oklab, var(--brand) 48%, black);
+        --sidebar-accent: color-mix(in oklab, var(--brand) 64%, black);
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      [hidden] {
+        display: none !important;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--background);
+        color: var(--foreground);
+        font:
+          14px/1.5 Geist,
+          "Segoe UI",
+          Tahoma,
+          sans-serif;
+        overflow: hidden;
+      }
+      button,
+      input,
+      select,
+      textarea {
+        font: inherit;
+        color: inherit;
+      }
+      button {
+        cursor: pointer;
+        border: 0;
+        background: none;
+      }
+      svg.i {
+        width: 20px;
+        height: 20px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      :focus-visible {
+        outline: 3px solid color-mix(in oklab, var(--brand) 50%, transparent);
+        outline-offset: 1px;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        min-height: 40px;
+        padding: 0 14px;
+        border-radius: 11px;
+        font-weight: 500;
+        border: 1px solid var(--border);
+        background: var(--background);
+      }
+      .btn:hover {
+        background: var(--muted);
+      }
+      .btn.pri {
+        background: var(--brand);
+        color: var(--primary-foreground);
+        border-color: transparent;
+      }
+      .btn.pri:hover {
+        background: color-mix(in oklab, var(--brand) 85%, white);
+      }
+      .btn:disabled {
+        opacity: 0.5;
+        cursor: default;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        height: 22px;
+        padding: 0 10px;
+        border-radius: 99px;
+        font-size: 12px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute" aria-hidden="true">
+      <symbol id="i-armchair" viewBox="0 0 24 24">
+        <path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3" />
+        <path
+          d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v1.5a.5.5 0 0 1-.5.5h-9a.5.5 0 0 1-.5-.5V11a2 2 0 0 0-4 0z" />
+        <path d="M5 18v2" />
+        <path d="M19 18v2" />
+      </symbol>
+      <symbol id="i-arrow-down-to-line" viewBox="0 0 24 24">
+        <path d="M12 17V3" />
+        <path d="m6 11 6 6 6-6" />
+        <path d="M19 21H5" />
+      </symbol>
+      <symbol id="i-arrow-up-to-line" viewBox="0 0 24 24">
+        <path d="M5 3h14" />
+        <path d="m18 13-6-6-6 6" />
+        <path d="M12 7v14" />
+      </symbol>
+      <symbol id="i-between-horizontal-start" viewBox="0 0 24 24">
+        <rect width="13" height="7" x="8" y="3" rx="1" />
+        <path d="m2 9 3 3-3 3" />
+        <rect width="13" height="7" x="8" y="14" rx="1" />
+      </symbol>
+      <symbol id="i-book" viewBox="0 0 24 24">
+        <path
+          d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H19a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1H6.5a1 1 0 0 1 0-5H20" />
+      </symbol>
+      <symbol id="i-circle-alert" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <line x1="12" x2="12" y1="8" y2="12" />
+        <line x1="12" x2="12.01" y1="16" y2="16" />
+      </symbol>
+      <symbol id="i-circle-check" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10" />
+        <path d="m16 9-5.5 5.5L8 12" />
+      </symbol>
+      <symbol id="i-circle-check-big" viewBox="0 0 24 24">
+        <path d="M21.801 10A10 10 0 1 1 17 3.335" />
+        <path d="m9 11 3 3L22 4" />
+      </symbol>
+      <symbol id="i-clipboard-paste" viewBox="0 0 24 24">
+        <path d="M12 14h8" />
+        <path d="M16 4h2a2 2 0 0 1 2 2v2.37" />
+        <path d="m17 17 3-3-3-3" />
+        <path d="M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-.37" />
+        <rect x="8" y="2" width="8" height="4" rx="1" />
+      </symbol>
+      <symbol id="i-columns-3" viewBox="0 0 24 24">
+        <rect width="18" height="18" x="3" y="3" rx="2" />
+        <path d="M9 3v18" />
+        <path d="M15 3v18" />
+      </symbol>
+      <symbol id="i-file" viewBox="0 0 24 24">
+        <path
+          d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z" />
+        <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+      </symbol>
+      <symbol id="i-hd" viewBox="0 0 24 24">
+        <path d="M10 12H6" />
+        <path d="M10 15V9" />
+        <path
+          d="M14 14.5a.5.5 0 0 0 .5.5h1a2.5 2.5 0 0 0 2.5-2.5v-1A2.5 2.5 0 0 0 15.5 9h-1a.5.5 0 0 0-.5.5z" />
+        <path d="M6 15V9" />
+        <rect x="2" y="5" width="20" height="14" rx="2" />
+      </symbol>
+      <symbol id="i-list" viewBox="0 0 24 24">
+        <path d="M3 5h.01" />
+        <path d="M3 12h.01" />
+        <path d="M3 19h.01" />
+        <path d="M8 5h13" />
+        <path d="M8 12h13" />
+        <path d="M8 19h13" />
+      </symbol>
+      <symbol id="i-maximize-2" viewBox="0 0 24 24">
+        <path d="M15 3h6v6" />
+        <path d="m21 3-7 7" />
+        <path d="m3 21 7-7" />
+        <path d="M9 21H3v-6" />
+      </symbol>
+      <symbol id="i-minimize-2" viewBox="0 0 24 24">
+        <path d="m14 10 7-7" />
+        <path d="M20 10h-6V4" />
+        <path d="m3 21 7-7" />
+        <path d="M4 14h6v6" />
+      </symbol>
+      <symbol id="i-option" viewBox="0 0 24 24">
+        <path d="M14 3h7" />
+        <path
+          d="M3 3h5.28a1 1 0 0 1 .948.684l5.544 16.632a1 1 0 0 0 .949.684H21" />
+      </symbol>
+      <symbol id="i-phone" viewBox="0 0 24 24">
+        <path
+          d="M13.832 16.568a1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 6.392 6.384" />
+      </symbol>
+      <symbol id="i-replace" viewBox="0 0 24 24">
+        <path d="M14 4a1 1 0 0 1 1-1" />
+        <path d="M15 10a1 1 0 0 1-1-1" />
+        <path d="M21 4a1 1 0 0 0-1-1" />
+        <path d="M21 9a1 1 0 0 1-1 1" />
+        <path d="m3 7 3 3 3-3" />
+        <path d="M6 10V5a2 2 0 0 1 2-2h2" />
+        <rect x="3" y="14" width="7" height="7" rx="1" />
+      </symbol>
+      <symbol id="i-ribbon" viewBox="0 0 24 24">
+        <path
+          d="M12 11.22C11 9.997 10 9 10 8a2 2 0 0 1 4 0c0 1-.998 2.002-2.01 3.22" />
+        <path d="m12 18 2.57-3.5" />
+        <path d="M6.243 9.016a7 7 0 0 1 11.507-.009" />
+        <path d="M9.35 14.53 12 11.22" />
+        <path
+          d="M9.35 14.53C7.728 12.246 6 10.221 6 7a6 5 0 0 1 12 0c-.005 3.22-1.778 5.235-3.43 7.5l3.557 4.527a1 1 0 0 1-.203 1.43l-1.894 1.36a1 1 0 0 1-1.384-.215L12 18l-2.679 3.593a1 1 0 0 1-1.39.213l-1.865-1.353a1 1 0 0 1-.203-1.422z" />
+      </symbol>
+      <symbol id="i-search" viewBox="0 0 24 24">
+        <path d="m21 21-4.34-4.34" />
+        <circle cx="11" cy="11" r="8" />
+      </symbol>
+      <symbol id="i-trash-2" viewBox="0 0 24 24">
+        <path d="M10 11v6" />
+        <path d="M14 11v6" />
+        <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6" />
+        <path d="M3 6h18" />
+        <path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      </symbol>
+      <symbol id="i-triangle-alert" viewBox="0 0 24 24">
+        <path
+          d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+        <path d="M12 9v4" />
+        <path d="M12 17h.01" />
+      </symbol>
+      <symbol id="i-upload" viewBox="0 0 24 24">
+        <path d="M12 3v12" />
+        <path d="m17 8-5-5-5 5" />
+        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+      </symbol>
+      <symbol id="i-user-round-plus" viewBox="0 0 24 24">
+        <path d="M2 21a8 8 0 0 1 13.292-6" />
+        <circle cx="10" cy="8" r="5" />
+        <path d="M19 16v6" />
+        <path d="M22 19h-6" />
+      </symbol>
+      <symbol id="i-user-round-x" viewBox="0 0 24 24">
+        <path d="m16.5 16.5 5 5" />
+        <path d="M2 21a8 8 0 0 1 11.531-7.18" />
+        <path d="m21.5 16.5-5 5" />
+        <circle cx="10" cy="8" r="5" />
+      </symbol>
+      <symbol id="i-wand-sparkles" viewBox="0 0 24 24">
+        <path
+          d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72" />
+        <path d="m14 7 3 3" />
+        <path d="M5 6v4" />
+        <path d="M19 14v4" />
+        <path d="M10 2v2" />
+        <path d="M7 8H3" />
+        <path d="M21 16h-4" />
+        <path d="M11 3H9" />
+      </symbol>
+      <symbol id="i-wrap-text" viewBox="0 0 24 24">
+        <path d="m16 16-3 3 3 3" />
+        <path d="M3 12h14.5a1 1 0 0 1 0 7H13" />
+        <path d="M3 19h6" />
+        <path d="M3 5h18" />
+      </symbol>
+      <symbol id="i-x" viewBox="0 0 24 24">
+        <path d="M18 6 6 18" />
+        <path d="m6 6 12 12" />
+      </symbol>
+    </svg>
 
-</svg>
+    <main>
+      <style>
+        main {
+          height: 100%;
+        }
+        .logo {
+          padding: 0;
+          border-radius: 50%;
+          flex: none;
+          line-height: 0;
+        }
+        .logo img {
+          width: 34px;
+          height: 34px;
+          border-radius: 50%;
+          background: #fff;
+        }
+        .demo {
+          background: #fef3c7;
+          color: #92400e;
+        }
+        .book {
+          height: 100%;
+          display: flex;
+          flex-direction: column;
+          overflow: hidden;
+          background: #fff;
+        }
+        .title {
+          display: flex;
+          align-items: center;
+          gap: 12px;
+          padding: 8px 14px;
+          background: var(--brand);
+          color: var(--primary-foreground);
+        }
+        .title h2 {
+          margin: 0;
+          font-size: 14px;
+          font-weight: 600;
+          flex: 1;
+        }
+        .title label {
+          position: relative;
+          width: min(280px, 45%);
+        }
+        .title label svg {
+          position: absolute;
+          inset-inline-start: 9px;
+          top: 8px;
+          width: 16px;
+          height: 16px;
+          color: var(--muted-foreground);
+        }
+        .title input {
+          width: 100%;
+          height: 32px;
+          padding: 0 32px 0 10px;
+          border: 0;
+          border-radius: 6px;
+          background: #fff;
+          color: var(--foreground);
+        }
+        .ribbon {
+          display: flex;
+          overflow-x: auto;
+          padding: 6px 6px 4px;
+          background: #f8f9fa;
+          border-bottom: 1px solid #d5d9dd;
+          scrollbar-width: thin;
+        }
+        .grp {
+          display: flex;
+          flex-direction: column;
+          flex: none;
+          padding: 0 8px;
+          border-inline-end: 1px solid #dcdfe3;
+        }
+        .grp:last-child {
+          border: 0;
+        }
+        .grp div {
+          display: flex;
+          gap: 2px;
+          flex: 1;
+        }
+        .grp small {
+          text-align: center;
+          font-size: 11px;
+          color: #667380;
+          padding-top: 2px;
+        }
+        .grp button {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          justify-content: center;
+          gap: 4px;
+          min-width: 58px;
+          min-height: 54px;
+          padding: 4px 8px;
+          border-radius: 6px;
+          font-size: 12px;
+          white-space: nowrap;
+        }
+        .grp button:hover {
+          background: #e6ebe9;
+        }
+        .grp button:disabled {
+          opacity: 0.35;
+          cursor: default;
+        }
+        .grp button svg {
+          width: 21px;
+          height: 21px;
+          color: var(--brand-700);
+        }
+        .grp button[aria-pressed="true"] {
+          background: var(--brand-100);
+        }
+        .grp .seg {
+          border: 1px solid #c9ced3;
+          background: #fff;
+          min-width: 84px;
+        }
+        .grp .seg:hover {
+          background: var(--brand-50);
+        }
+        .grp .seg:first-child {
+          border-start-end-radius: 0;
+          border-end-end-radius: 0;
+        }
+        .grp .seg + .seg {
+          border-start-start-radius: 0;
+          border-end-start-radius: 0;
+          margin-inline-start: -3px;
+        }
+        .grp .seg.red svg {
+          color: #c10f33;
+        }
+        .grp .seg.red:hover {
+          background: #fbe5e4;
+        }
+        .grp .hero {
+          background: var(--brand-50);
+          font-weight: 600;
+        }
+        .grp .hero:hover {
+          background: var(--brand-100);
+        }
+        .fx {
+          display: flex;
+          align-items: stretch;
+          height: 32px;
+          border-bottom: 1px solid #d5d9dd;
+          background: #fff;
+        }
+        .fx b {
+          display: grid;
+          place-items: center;
+          width: 74px;
+          font-weight: 500;
+          border-inline-end: 1px solid #d5d9dd;
+          direction: ltr;
+        }
+        .fx i {
+          display: grid;
+          place-items: center;
+          width: 38px;
+          color: #667380;
+          font-family: Georgia, serif;
+          border-inline-end: 1px solid #d5d9dd;
+        }
+        .fx input {
+          flex: 1;
+          border: 0;
+          padding: 0 10px;
+          background: none;
+          outline-offset: -3px;
+        }
+        #gridBox {
+          flex: 1;
+          background: #fff;
+        }
+        revo-grid {
+          --revo-grid-primary: var(--brand);
+          --revo-grid-selection-border: var(--brand);
+          --revo-grid-selection-bg: color-mix(
+            in oklab,
+            var(--brand) 10%,
+            transparent
+          );
+          --revo-grid-cell-border: #d9dde1;
+          --revo-grid-cell-vertical-border: #d9dde1;
+          --revo-grid-header-bg: #f1f3f4;
+          --revo-grid-row-headers-bg: #f1f3f4;
+          --revo-grid-header-border: #c9ced3;
+          --revo-grid-header-focused-bg: var(--brand-100);
+          --revo-grid-focused-bg: transparent;
+          --revo-grid-row-hover: #f6faf8;
+          --revo-grid-cell-disabled-bg: transparent;
+          --revo-grid-header-text-transform: none;
+          --revo-grid-text: var(--foreground);
+          height: 100%;
+          font-family: Geist, "Segoe UI", Tahoma, sans-serif !important;
+          font-size: 13px !important;
+        }
+        revo-grid .rgHeaderCell {
+          border-inline-end: 1px solid #c9ced3;
+          padding: 0 !important;
+        }
+        revo-grid .rgHeaderCell .header-content {
+          padding: 0 !important;
+          height: 100%;
+          width: 100%;
+        }
 
-<main>
-<style>
-main{height:100%}.logo{padding:0;border-radius:50%;flex:none;line-height:0}.logo img{width:34px;height:34px;border-radius:50%;background:#fff}.demo{background:#fef3c7;color:#92400e}
-.book{height:100%;display:flex;flex-direction:column;overflow:hidden;background:#fff}
-.title{display:flex;align-items:center;gap:12px;padding:8px 14px;background:var(--brand);color:var(--primary-foreground)}
-.title h2{margin:0;font-size:14px;font-weight:600;flex:1}.title label{position:relative;width:min(280px,45%)}.title label svg{position:absolute;inset-inline-start:9px;top:8px;width:16px;height:16px;color:var(--muted-foreground)}
-.title input{width:100%;height:32px;padding:0 32px 0 10px;border:0;border-radius:6px;background:#fff;color:var(--foreground)}
-.ribbon{display:flex;overflow-x:auto;padding:6px 6px 4px;background:#f8f9fa;border-bottom:1px solid #d5d9dd;scrollbar-width:thin}
-.grp{display:flex;flex-direction:column;flex:none;padding:0 8px;border-inline-end:1px solid #dcdfe3}.grp:last-child{border:0}.grp div{display:flex;gap:2px;flex:1}.grp small{text-align:center;font-size:11px;color:#667380;padding-top:2px}
-.grp button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:58px;min-height:54px;padding:4px 8px;border-radius:6px;font-size:12px;white-space:nowrap}
-.grp button:hover{background:#e6ebe9}.grp button:disabled{opacity:.35;cursor:default}.grp button svg{width:21px;height:21px;color:var(--brand-700)}.grp button[aria-pressed=true]{background:var(--brand-100)}
-.grp .seg{border:1px solid #c9ced3;background:#fff;min-width:84px}.grp .seg:hover{background:var(--brand-50)}.grp .seg:first-child{border-start-end-radius:0;border-end-end-radius:0}.grp .seg+.seg{border-start-start-radius:0;border-end-start-radius:0;margin-inline-start:-3px}.grp .seg.red svg{color:#c10f33}.grp .seg.red:hover{background:#fbe5e4}
-.grp .hero{background:var(--brand-50);font-weight:600}.grp .hero:hover{background:var(--brand-100)}
-.fx{display:flex;align-items:stretch;height:32px;border-bottom:1px solid #d5d9dd;background:#fff}
-.fx b{display:grid;place-items:center;width:74px;font-weight:500;border-inline-end:1px solid #d5d9dd;direction:ltr}.fx i{display:grid;place-items:center;width:38px;color:#667380;font-family:Georgia,serif;border-inline-end:1px solid #d5d9dd}.fx input{flex:1;border:0;padding:0 10px;background:none;outline-offset:-3px}
-#gridBox{flex:1;background:#fff}
-revo-grid{--revo-grid-primary:var(--brand);--revo-grid-selection-border:var(--brand);--revo-grid-selection-bg:color-mix(in oklab,var(--brand) 10%,transparent);--revo-grid-cell-border:#d9dde1;--revo-grid-cell-vertical-border:#d9dde1;--revo-grid-header-bg:#f1f3f4;--revo-grid-row-headers-bg:#f1f3f4;--revo-grid-header-border:#c9ced3;--revo-grid-header-focused-bg:var(--brand-100);--revo-grid-focused-bg:transparent;--revo-grid-row-hover:#f6faf8;--revo-grid-cell-disabled-bg:transparent;--revo-grid-header-text-transform:none;--revo-grid-text:var(--foreground);height:100%;font-family:Geist,"Segoe UI",Tahoma,sans-serif!important;font-size:13px!important}
-revo-grid .rgHeaderCell{border-inline-end:1px solid #c9ced3;padding:0!important}
-revo-grid .rgHeaderCell .header-content{padding:0!important;height:100%;width:100%}
-.grip{position:absolute;inset-block:0;left:0;width:10px;cursor:col-resize;touch-action:none}.grip:hover,.sizing .grip:active{background:linear-gradient(to right,var(--brand) 3px,transparent 3px)}.sizing,.sizing *{cursor:col-resize!important;user-select:none}
-.hd{position:relative;display:grid;grid-template-rows:20px 1fr;height:100%;text-align:center}.hd i{font-style:normal;font-size:11px;line-height:20px;color:#667380;border-bottom:1px solid #d5d9dd}.hd b{font-size:13px;font-weight:600;align-self:center;color:var(--foreground)}
-revo-grid revogr-header .header-rgRow{height:50px!important}revo-grid .rgHeaderCell{height:50px!important;line-height:normal!important}
-revo-grid .rgCell{direction:rtl;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-revo-grid .c{text-align:center}revo-grid .num{direction:ltr;text-align:right}
-revo-grid .blank{background:#fff8dc}revo-grid .fresh{background:var(--brand-100)}
-#pasteMenu{position:fixed;z-index:40;width:250px;padding:6px;border:1px solid #c9ced3;border-radius:10px;background:#fff;box-shadow:0 10px 30px #0003}#pasteMenu b{display:block;padding:6px 10px;font-size:12px;font-weight:600;color:#667380}#pasteMenu button{display:flex;align-items:center;gap:10px;width:100%;min-height:42px;padding:0 10px;border-radius:7px;text-align:start}#pasteMenu button:is(:hover,:focus){background:var(--brand-50);outline:0}#pasteMenu button span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#pasteMenu svg{color:var(--brand-700)}#dAsk{padding:0;overflow:hidden;width:min(512px,calc(100vw - 24px))}.askTop{display:flex;gap:16px;padding:24px}.askTop>div{flex:1}#askI{display:grid;place-items:center;width:40px;height:40px;flex:none;border-radius:50%}#askT{margin:0 0 8px}#askP{margin:0;color:var(--muted-foreground)}
-#dAsk[data-k=danger] #askI{background:#fbe5e4;color:#d4183d}#dAsk[data-k=warning] #askI{background:#fef3c7;color:#d97706}#dAsk[data-k=success] #askI{background:var(--brand-100);color:var(--brand-700)}
-.askEnd{display:flex;justify-content:flex-end;gap:8px;padding:12px 24px;background:var(--muted)}#askGo{background:var(--brand);color:var(--primary-foreground);border-color:transparent}#dAsk[data-k=danger] #askGo{background:#f8dcdb;color:#c10f33}#dAsk[data-k=danger] #askGo:hover{background:#f3c8c7}
-#askR{display:grid;gap:6px;margin-top:14px}#askR label{font-weight:500}#askR .pickS{margin:0 0 8px}
-:is(#where,.pickS){width:100%;min-height:44px;margin-top:10px;padding:0 10px;border:1px solid var(--border);border-radius:11px;background:#fff}
-revo-grid .pick{cursor:pointer}revo-grid .pick::after{content:"";float:left;width:7px;height:7px;margin-top:9px;border:solid #8a96a3;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
-revo-grid.wrap .rgCell{white-space:normal!important;line-height:1.4!important;padding-block:5px!important}
-.st{display:block;height:22px;margin:4px auto;border-radius:99px;font-size:12px;line-height:22px;font-weight:500;text-align:center;width:88px;padding:0}.st.ap{background:#dcfce7;color:#166534}.st.go{border-radius:7px;background:var(--brand);color:var(--primary-foreground)}.st.no{color:#8a96a3}
-.sel{width:100%;height:100%;border:0;background:#fff;padding:0 6px}revogr-edit>*{height:100%}
-.bottom{display:flex;align-items:stretch;background:#f1f3f4;border-top:1px solid #c9ced3;min-height:36px}
-#sheets{display:flex;overflow-x:auto;flex:1;scrollbar-width:none}#sheets>span{display:flex;align-items:center;gap:5px;flex:none;padding:0 16px;min-height:36px;border-inline-end:1px solid #d5d9dd;font-size:13px;background:#fff;color:var(--brand-800);font-weight:700;box-shadow:inset 0 -3px var(--brand)}#sheets small{color:#7b8794;font-weight:400}
-.tot{align-self:center;padding:0 14px;font-size:12px;color:#4b5763;white-space:nowrap;border-inline-end:1px solid #d5d9dd}#stat{align-self:center;padding:0 14px;font-size:12px;color:#4b5763;white-space:nowrap}
-@media(max-width:700px){#stat,.demo{display:none}}
-</style>
-<section class="book" id="book" aria-label="جدول توزيع المقاعد">
-<div class="title"><button class="logo" id="bTheme" aria-label="لون المنصة" title="لون المنصة"><img src="logo.png" alt="مراسم" width="34" height="34"></button><h2>جدول توزيع المقاعد · VIP</h2><span class="badge demo">بيانات تجريبية</span><label><svg class="i"><use href="#i-search"/></svg><input id="search" type="search" placeholder="ابحث بالاسم أو الهاتف" aria-label="البحث عن ضيوف"></label></div>
-<div class="ribbon" id="ribbon"></div>
-<div class="fx"><b id="nameBox"></b><i>fx</i><input id="fx" aria-label="محتوى الخلية" autocomplete="off" disabled></div>
-<div id="gridBox"></div>
-<div class="bottom"><div id="sheets"><span>قائمة الضيوف <small id="cAll"></small></span></div><span class="tot">معتمد <b id="cOn"></b> · قيد الانتظار <b id="cWait"></b> · مقاعد متاحة <b id="cFree"></b></span><span id="stat"></span></div>
-</section>
-</main>
+        .hd {
+          display: grid;
+          grid-template-rows: 20px 1fr;
+          height: 100%;
+          text-align: center;
+        }
+        .hd i {
+          font-style: normal;
+          font-size: 11px;
+          line-height: 20px;
+          color: #667380;
+          border-bottom: 1px solid #d5d9dd;
+        }
+        .hd b {
+          font-size: 13px;
+          font-weight: 600;
+          align-self: center;
+          color: var(--foreground);
+        }
+        revo-grid revogr-header .header-rgRow {
+          height: 50px !important;
+        }
+        revo-grid .rgHeaderCell {
+          height: 50px !important;
+          line-height: normal !important;
+        }
+        revo-grid .rgCell {
+          direction: rtl;
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+        revo-grid .c {
+          text-align: center;
+        }
+        revo-grid .num {
+          direction: ltr;
+          text-align: right;
+        }
+        revo-grid .blank {
+          background: #fff8dc;
+        }
+        revo-grid .fresh {
+          background: var(--brand-100);
+        }
+        #pasteMenu {
+          position: fixed;
+          z-index: 40;
+          width: 250px;
+          padding: 6px;
+          border: 1px solid #c9ced3;
+          border-radius: 10px;
+          background: #fff;
+          box-shadow: 0 10px 30px #0003;
+        }
+        #pasteMenu b {
+          display: block;
+          padding: 6px 10px;
+          font-size: 12px;
+          font-weight: 600;
+          color: #667380;
+        }
+        #pasteMenu button {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          width: 100%;
+          min-height: 42px;
+          padding: 0 10px;
+          border-radius: 7px;
+          text-align: start;
+        }
+        #pasteMenu button:is(:hover, :focus) {
+          background: var(--brand-50);
+          outline: 0;
+        }
+        #pasteMenu button span {
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+        }
+        #pasteMenu svg {
+          color: var(--brand-700);
+        }
+        #dAsk {
+          padding: 0;
+          overflow: hidden;
+          width: min(512px, calc(100vw - 24px));
+        }
+        .askTop {
+          display: flex;
+          gap: 16px;
+          padding: 24px;
+        }
+        .askTop > div {
+          flex: 1;
+        }
+        #askI {
+          display: grid;
+          place-items: center;
+          width: 40px;
+          height: 40px;
+          flex: none;
+          border-radius: 50%;
+        }
+        #askT {
+          margin: 0 0 8px;
+        }
+        #askP {
+          margin: 0;
+          color: var(--muted-foreground);
+        }
+        #dAsk[data-k="danger"] #askI {
+          background: #fbe5e4;
+          color: #d4183d;
+        }
+        #dAsk[data-k="warning"] #askI {
+          background: #fef3c7;
+          color: #d97706;
+        }
+        #dAsk[data-k="success"] #askI {
+          background: var(--brand-100);
+          color: var(--brand-700);
+        }
+        .askEnd {
+          display: flex;
+          justify-content: flex-end;
+          gap: 8px;
+          padding: 12px 24px;
+          background: var(--muted);
+        }
+        #askGo {
+          background: var(--brand);
+          color: var(--primary-foreground);
+          border-color: transparent;
+        }
+        #dAsk[data-k="danger"] #askGo {
+          background: #f8dcdb;
+          color: #c10f33;
+        }
+        #dAsk[data-k="danger"] #askGo:hover {
+          background: #f3c8c7;
+        }
+        #askR {
+          display: grid;
+          gap: 6px;
+          margin-top: 14px;
+        }
+        #askR label {
+          font-weight: 500;
+        }
+        #askR .pickS {
+          margin: 0 0 8px;
+        }
+        :is(#where, .pickS) {
+          width: 100%;
+          min-height: 44px;
+          margin-top: 10px;
+          padding: 0 10px;
+          border: 1px solid var(--border);
+          border-radius: 11px;
+          background: #fff;
+        }
+        revo-grid .pick {
+          cursor: pointer;
+        }
+        revo-grid .pick::after {
+          content: "";
+          float: left;
+          width: 7px;
+          height: 7px;
+          margin-top: 9px;
+          border: solid #8a96a3;
+          border-width: 0 1.5px 1.5px 0;
+          transform: rotate(45deg);
+        }
+        revo-grid.wrap .rgCell {
+          white-space: normal !important;
+          line-height: 1.4 !important;
+          padding-block: 5px !important;
+        }
+        .st {
+          display: block;
+          height: 22px;
+          margin: 4px auto;
+          border-radius: 99px;
+          font-size: 12px;
+          line-height: 22px;
+          font-weight: 500;
+          text-align: center;
+          width: 88px;
+          padding: 0;
+        }
+        .st.ap {
+          background: #dcfce7;
+          color: #166534;
+        }
+        .st.go {
+          border-radius: 7px;
+          background: var(--brand);
+          color: var(--primary-foreground);
+        }
+        .st.no {
+          color: #8a96a3;
+        }
+        .sel {
+          width: 100%;
+          height: 100%;
+          border: 0;
+          background: #fff;
+          padding: 0 6px;
+        }
+        revogr-edit > * {
+          height: 100%;
+        }
+        .bottom {
+          display: flex;
+          align-items: stretch;
+          background: #f1f3f4;
+          border-top: 1px solid #c9ced3;
+          min-height: 36px;
+        }
+        #sheets {
+          display: flex;
+          overflow-x: auto;
+          flex: 1;
+          scrollbar-width: none;
+        }
+        #sheets > span {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+          flex: none;
+          padding: 0 16px;
+          min-height: 36px;
+          border-inline-end: 1px solid #d5d9dd;
+          font-size: 13px;
+          background: #fff;
+          color: var(--brand-800);
+          font-weight: 700;
+          box-shadow: inset 0 -3px var(--brand);
+        }
+        #sheets small {
+          color: #7b8794;
+          font-weight: 400;
+        }
+        .tot {
+          align-self: center;
+          padding: 0 14px;
+          font-size: 12px;
+          color: #4b5763;
+          white-space: nowrap;
+          border-inline-end: 1px solid #d5d9dd;
+        }
+        #stat {
+          align-self: center;
+          padding: 0 14px;
+          font-size: 12px;
+          color: #4b5763;
+          white-space: nowrap;
+        }
+        @media (max-width: 700px) {
+          #stat,
+          .demo {
+            display: none;
+          }
+        }
+      </style>
+      <section class="book" id="book" aria-label="جدول توزيع المقاعد">
+        <div class="title">
+          <button
+            class="logo"
+            id="bTheme"
+            aria-label="لون المنصة"
+            title="لون المنصة">
+            <img src="logo.png" alt="مراسم" width="34" height="34" />
+          </button>
+          <h2>جدول توزيع المقاعد · VIP</h2>
+          <span class="badge demo">بيانات تجريبية</span
+          ><label
+            ><svg class="i"><use href="#i-search" /></svg
+            ><input
+              id="search"
+              type="search"
+              placeholder="ابحث بالاسم أو الهاتف"
+              aria-label="البحث عن ضيوف"
+          /></label>
+        </div>
+        <div class="ribbon" id="ribbon"></div>
+        <div class="fx">
+          <b id="nameBox"></b><i>fx</i
+          ><input
+            id="fx"
+            aria-label="محتوى الخلية"
+            autocomplete="off"
+            disabled />
+        </div>
+        <div id="gridBox"></div>
+        <div class="bottom">
+          <div id="sheets">
+            <span>قائمة الضيوف <small id="cAll"></small></span>
+          </div>
+          <span class="tot"
+            >معتمد <b id="cOn"></b> · قيد الانتظار <b id="cWait"></b> · مقاعد
+            متاحة <b id="cFree"></b></span
+          ><span id="stat"></span>
+        </div>
+      </section>
+    </main>
 
-<style>
-dialog{border:0;border-radius:20px;padding:18px;width:min(560px,calc(100vw - 24px));max-height:88vh;color:var(--foreground);background:#fff;box-shadow:0 0 0 1px #10231a1a,0 20px 60px #0003}dialog::backdrop{background:#10231a40;backdrop-filter:blur(2px)}
-dialog h2{margin:0;font-size:16px;font-weight:600}dialog>p{margin:4px 0 12px;color:var(--muted-foreground)}
-dialog :is(input:not([type=checkbox]),textarea){width:100%;min-height:44px;padding:8px 12px;border:1px solid var(--border);border-radius:11px;background:#fff}
-#list{height:min(400px,48vh);overflow:auto;margin:10px 0 0;border:1px solid var(--border);border-radius:12px}
-#list label{display:flex;align-items:center;gap:12px;min-height:54px;padding:6px 14px;border-bottom:1px solid var(--border);cursor:pointer}#list label:hover{background:var(--brand-50)}#list label.in{opacity:.55;cursor:default;background:none}
-#list span{flex:1}#list small{display:block;color:var(--muted-foreground)}input[type=checkbox]{width:18px;height:18px;accent-color:var(--brand);flex:none}
-.foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.foot label{display:flex;gap:8px;align-items:center;margin-inline-end:auto}
-#cols{display:grid;gap:8px}.colR{display:flex;gap:8px}.colR .btn{flex:none;color:#c10f33;min-width:44px;padding:0}.none{margin:0;padding:18px;text-align:center;border:1px dashed var(--border);border-radius:11px;color:var(--muted-foreground)}#swatch{display:flex;flex-wrap:wrap;gap:12px;align-items:center}#swatch button{width:44px;height:44px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px var(--border)}#swatch [aria-pressed=true]{box-shadow:0 0 0 2px var(--foreground)}#swatch input{width:64px;padding:3px}
-#toast{position:fixed;z-index:50;bottom:50px;inset-inline-end:22px;display:flex;gap:8px;align-items:center;max-width:min(400px,calc(100vw - 44px));padding:13px 16px;border:1px solid var(--border);border-radius:14px;background:#fff;box-shadow:0 8px 30px #0002;font-weight:500;opacity:0;pointer-events:none;transition:opacity .2s}#toast.show{opacity:1}#toast svg{color:var(--brand-700)}
-</style>
-<dialog id="dPick"><h2>استدعاء من قائمة الضيوف</h2><p>حدد الضيوف لإضافتهم إلى الجدول.</p><input id="pickQ" type="search" placeholder="ابحث بالاسم أو الهاتف أو المنصب" aria-label="البحث في قائمة الضيوف"><div id="list"></div><div class="foot"><label><input type="checkbox" id="pickAll">تحديد الكل</label><button class="btn" data-x>إلغاء</button><button class="btn pri" id="pickGo"></button></div></dialog>
-<dialog id="dPaste"><h2>لصق قائمة</h2><p>كل ضيف في سطر، وبين البيانات نقطتان <b>:</b> بهذا الترتيب: الاسم : الهاتف : المنصب</p><textarea id="pasteT" rows="6" aria-label="القائمة">طارق المنشاوي : 01055590001 : مدير علاقات عامة
-ليلى حمدي : 01055590002 : صحفية</textarea><select id="where" aria-label="مكان الإضافة"></select><div class="foot"><span style="flex:1"></span><button class="btn" data-x>إلغاء</button><button class="btn pri" id="pasteGo">إضافة</button></div></dialog>
-<dialog id="dCols"><h2>الأعمدة الإضافية</h2><p>أضف عمودًا جديدًا، أو أعد تسمية الأعمدة التي أضفتها أو احذفها.</p><div id="cols"></div><div class="foot"><button class="btn" id="colAdd" style="margin-inline-end:auto">عمود جديد</button><button class="btn" data-x>إلغاء</button><button class="btn pri" id="colGo">حفظ التغييرات</button></div></dialog>
-<dialog id="dTheme"><h2>لون المنصة</h2><p>نفس الألوان السريعة في صفحة الإعدادات.</p><div id="swatch"></div><div class="foot"><span style="flex:1"></span><button class="btn pri" data-x>تم</button></div></dialog>
-<div id="pasteMenu" role="menu" aria-label="خيارات اللصق" hidden><b id="pmT"></b><button role="menuitem" data-p="down"><svg class="i"><use href="#i-arrow-down-to-line"/></svg><span id="pmDown"></span></button><button role="menuitem" data-p="up"><svg class="i"><use href="#i-arrow-up-to-line"/></svg><span id="pmUp"></span></button><button role="menuitem" data-p="over"><svg class="i"><use href="#i-replace"/></svg><span>استبدال الخلايا المحددة</span></button></div>
-<dialog id="dAsk"><form method="dialog"><div class="askTop"><span id="askI"></span><div><h2 id="askT"></h2><p id="askP"></p><div id="askR"><label for="reason">السبب *</label><select id="reason" class="pickS"><option>أخرى</option><option>رفض</option><option>لم يحضر</option><option>تم استبداله</option></select><label for="reasonN">ملاحظات (اختياري)</label><textarea id="reasonN" rows="2" placeholder="أضف أي ملاحظات ذات صلة…"></textarea></div></div></div><div class="askEnd"><button class="btn" id="askNo" value="">إلغاء</button><button class="btn" id="askGo" value="ok"></button></div></form></dialog>
-<input type="file" id="file" accept=".csv,.xlsx,.xls" hidden aria-label="ملف الضيوف">
-<div id="toast" role="status"><svg class="i"><use href="#i-circle-check-big"/></svg><span></span></div>
+    <style>
+      dialog {
+        border: 0;
+        border-radius: 20px;
+        padding: 18px;
+        width: min(560px, calc(100vw - 24px));
+        max-height: 88vh;
+        color: var(--foreground);
+        background: #fff;
+        box-shadow:
+          0 0 0 1px #10231a1a,
+          0 20px 60px #0003;
+      }
+      dialog::backdrop {
+        background: #10231a40;
+        backdrop-filter: blur(2px);
+      }
+      dialog h2 {
+        margin: 0;
+        font-size: 16px;
+        font-weight: 600;
+      }
+      dialog > p {
+        margin: 4px 0 12px;
+        color: var(--muted-foreground);
+      }
+      dialog :is(input:not([type="checkbox"]), textarea) {
+        width: 100%;
+        min-height: 44px;
+        padding: 8px 12px;
+        border: 1px solid var(--border);
+        border-radius: 11px;
+        background: #fff;
+      }
+      #list {
+        height: min(400px, 48vh);
+        overflow: auto;
+        margin: 10px 0 0;
+        border: 1px solid var(--border);
+        border-radius: 12px;
+      }
+      #list label {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-height: 54px;
+        padding: 6px 14px;
+        border-bottom: 1px solid var(--border);
+        cursor: pointer;
+      }
+      #list label:hover {
+        background: var(--brand-50);
+      }
+      #list label.in {
+        opacity: 0.55;
+        cursor: default;
+        background: none;
+      }
+      #list span {
+        flex: 1;
+      }
+      #list small {
+        display: block;
+        color: var(--muted-foreground);
+      }
+      input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        accent-color: var(--brand);
+        flex: none;
+      }
+      .foot {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 8px;
+        margin-top: 14px;
+      }
+      .foot label {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      #pickSeat {
+        margin-inline-end: auto;
+      }
+      #pickSeat svg {
+        width: 17px;
+        height: 17px;
+        color: var(--brand-700);
+      }
+      #cols {
+        display: grid;
+        gap: 8px;
+      }
+      .colR {
+        display: flex;
+        gap: 8px;
+      }
+      .colR .btn {
+        flex: none;
+        color: #c10f33;
+        min-width: 44px;
+        padding: 0;
+      }
+      .none {
+        margin: 0;
+        padding: 18px;
+        text-align: center;
+        border: 1px dashed var(--border);
+        border-radius: 11px;
+        color: var(--muted-foreground);
+      }
+      #swatch {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      #swatch button {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 0 0 1px var(--border);
+      }
+      #swatch [aria-pressed="true"] {
+        box-shadow: 0 0 0 2px var(--foreground);
+      }
+      #swatch input {
+        width: 64px;
+        padding: 3px;
+      }
+      #toast {
+        position: fixed;
+        z-index: 50;
+        bottom: 50px;
+        inset-inline-end: 22px;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        max-width: min(400px, calc(100vw - 44px));
+        padding: 13px 16px;
+        border: 1px solid var(--border);
+        border-radius: 14px;
+        background: #fff;
+        box-shadow: 0 8px 30px #0002;
+        font-weight: 500;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s;
+      }
+      #toast.show {
+        opacity: 1;
+      }
+      #toast svg {
+        color: var(--brand-700);
+      }
+    </style>
+    <dialog id="dPick">
+      <h2>استدعاء من قائمة الضيوف</h2>
+      <p>حدد الضيوف لإضافتهم إلى الجدول.</p>
+      <input
+        id="pickQ"
+        type="search"
+        placeholder="ابحث بالاسم أو الهاتف أو المنصب"
+        aria-label="البحث في قائمة الضيوف" />
+      <div id="list"></div>
+      <div class="foot">
+        <label><input type="checkbox" id="pickAll" />تحديد الكل</label
+        ><button
+          class="btn"
+          id="pickSeat"
+          title="إضافة المحددين وتسكينهم في أقرب مقاعد متاحة">
+          <svg class="i"><use href="#i-wand-sparkles" /></svg>تسكين تلقائي</button
+        ><button class="btn" data-x>إلغاء</button
+        ><button class="btn pri" id="pickGo"></button>
+      </div>
+    </dialog>
+    <dialog id="dPaste">
+      <h2>لصق قائمة</h2>
+      <p>
+        كل ضيف في سطر، وبين البيانات نقطتان <b>:</b> بهذا الترتيب: الاسم :
+        الهاتف : المنصب
+      </p>
+      <textarea id="pasteT" rows="6" aria-label="القائمة">
+طارق المنشاوي : 01055590001 : مدير علاقات عامة
+ليلى حمدي : 01055590002 : صحفية</textarea
+      ><select id="where" aria-label="مكان الإضافة"></select>
+      <div class="foot">
+        <span style="flex: 1"></span><button class="btn" data-x>إلغاء</button
+        ><button class="btn pri" id="pasteGo">إضافة</button>
+      </div>
+    </dialog>
+    <dialog id="dCols">
+      <h2>الأعمدة الإضافية</h2>
+      <p>أضف عمودًا جديدًا، أو أعد تسمية الأعمدة التي أضفتها أو احذفها.</p>
+      <div id="cols"></div>
+      <div class="foot">
+        <button class="btn" id="colAdd" style="margin-inline-end: auto">
+          عمود جديد</button
+        ><button class="btn" data-x>إلغاء</button
+        ><button class="btn pri" id="colGo">حفظ التغييرات</button>
+      </div>
+    </dialog>
+    <dialog id="dTheme">
+      <h2>لون المنصة</h2>
+      <p>نفس الألوان السريعة في صفحة الإعدادات.</p>
+      <div id="swatch"></div>
+      <div class="foot">
+        <span style="flex: 1"></span><button class="btn pri" data-x>تم</button>
+      </div>
+    </dialog>
+    <div id="pasteMenu" role="menu" aria-label="خيارات اللصق" hidden>
+      <b id="pmT"></b
+      ><button role="menuitem" data-p="down">
+        <svg class="i"><use href="#i-arrow-down-to-line" /></svg
+        ><span id="pmDown"></span></button
+      ><button role="menuitem" data-p="up">
+        <svg class="i"><use href="#i-arrow-up-to-line" /></svg
+        ><span id="pmUp"></span></button
+      ><button role="menuitem" data-p="over">
+        <svg class="i"><use href="#i-replace" /></svg
+        ><span>استبدال الخلايا المحددة</span>
+      </button>
+    </div>
+    <dialog id="dAsk">
+      <form method="dialog">
+        <div class="askTop">
+          <span id="askI"></span>
+          <div>
+            <h2 id="askT"></h2>
+            <p id="askP"></p>
+            <div id="askR">
+              <label for="reason">السبب *</label
+              ><select id="reason" class="pickS">
+                <option>أخرى</option>
+                <option>رفض</option>
+                <option>لم يحضر</option>
+                <option>تم استبداله</option></select
+              ><label for="reasonN">ملاحظات (اختياري)</label
+              ><textarea
+                id="reasonN"
+                rows="2"
+                placeholder="أضف أي ملاحظات ذات صلة…"></textarea>
+            </div>
+          </div>
+        </div>
+        <div class="askEnd">
+          <button class="btn" id="askNo" value="">إلغاء</button
+          ><button class="btn" id="askGo" value="ok"></button>
+        </div>
+      </form>
+    </dialog>
+    <input
+      type="file"
+      id="file"
+      accept=".csv,.xlsx,.xls"
+      hidden
+      aria-label="ملف الضيوف" />
+    <div id="toast" role="status">
+      <svg class="i"><use href="#i-circle-check-big" /></svg><span></span>
+    </div>
 
-<script type="module" src="revogrid/revo-grid.esm.js"></script>
-<script>
-{
-const $=id=>document.getElementById(id),ic=n=>`<svg class="i"><use href="#i-${n}"/></svg>`,wait=n=>new Promise(r=>setTimeout(r,n));
-const count1=(n,one,two,few,many)=>n==1?one:n==2?two:n>=3&&n<=10?`${n} ${few}`:`${n} ${many}`,nG=n=>n?count1(n,'ضيف واحد','ضيفين','ضيوف','ضيفًا'):'0 ضيف',nS=n=>count1(n,'مقعد واحد','مقعدين','مقاعد','مقعدًا'),nR=n=>count1(n,'صف واحد','صفين','صفوف','صفًا');
-const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt()};`);
-// ---------- shell ----------
-$('ribbon').innerHTML=[['الضيوف',[['bPick','user-round-plus','استدعاء من قائمة الضيوف','hero'],['bPaste','clipboard-paste','لصق قائمة'],['bFile','upload','استيراد Excel']]],['الصفوف والأعمدة',[['bRow','between-horizontal-start','إدراج صف'],['bCols','columns-3','الأعمدة']]],['الضيف المحدد',[['bRel','armchair','إخلاء المقعد','seg'],['bDel','user-round-x','حذف الضيف','seg red']]],['التسكين',[['bAuto','wand-sparkles','تسكين تلقائي'],['bAll','circle-check-big','اعتماد الكل']]],['العرض',[['bWrap','wrap-text','التفاف النص'],['bFull','maximize-2','ملء الشاشة']]]]
- .map(([t,l])=>`<div class="grp"><div>${l.map(([id,i,n,c])=>`<button id="${id}" class="${c||''}">${ic(i)}<span>${n}</span></button>`).join('')}</div><small>${t}</small></div>`).join('');
-let tt;const toast=s=>{const open=document.querySelector('dialog[open]')||document.fullscreenElement||document.body;open.append($('toast'));$('toast').lastElementChild.textContent=s;$('toast').classList.add('show');clearTimeout(tt);tt=setTimeout(()=>$('toast').classList.remove('show'),3800)};
+    <script type="module" src="revogrid/revo-grid.esm.js"></script>
+    <script>
+      {
+        const $ = (id) => document.getElementById(id),
+          ic = (n) => `<svg class="i"><use href="#i-${n}"/></svg>`,
+          wait = (n) => new Promise((r) => setTimeout(r, n));
+        const count1 = (n, one, two, few, many) =>
+            n == 1
+              ? one
+              : n == 2
+                ? two
+                : n >= 3 && n <= 10
+                  ? `${n} ${few}`
+                  : `${n} ${many}`,
+          nG = (n) =>
+            n ? count1(n, "ضيف واحد", "ضيفين", "ضيوف", "ضيفًا") : "0 ضيف",
+          nS = (n) => count1(n, "مقعد واحد", "مقعدين", "مقاعد", "مقعدًا"),
+          nR = (n) => count1(n, "صف واحد", "صفين", "صفوف", "صفًا");
+        const esc = (s) =>
+          String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt()};`);
+        // ---------- shell ----------
+        $("ribbon").innerHTML = [
+          [
+            "الضيوف",
+            [
+              ["bPick", "user-round-plus", "استدعاء من قائمة الضيوف", "hero"],
+              ["bPaste", "clipboard-paste", "لصق قائمة"],
+              ["bFile", "upload", "استيراد Excel"],
+            ],
+          ],
+          [
+            "الصفوف والأعمدة",
+            [
+              ["bRow", "between-horizontal-start", "إدراج صف"],
+              ["bCols", "columns-3", "الأعمدة"],
+            ],
+          ],
+          [
+            "الضيف المحدد",
+            [
+              ["bRel", "armchair", "إخلاء المقعد", "seg"],
+              ["bDel", "user-round-x", "حذف الضيف", "seg red"],
+            ],
+          ],
+          [
+            "التسكين",
+            [
+              ["bAuto", "wand-sparkles", "تسكين تلقائي"],
+              ["bAll", "circle-check-big", "اعتماد الكل"],
+            ],
+          ],
+          [
+            "العرض",
+            [
+              ["bWrap", "wrap-text", "التفاف النص"],
+              ["bFull", "maximize-2", "ملء الشاشة"],
+            ],
+          ],
+        ]
+          .map(
+            ([t, l]) =>
+              `<div class="grp"><div>${l.map(([id, i, n, c]) => `<button id="${id}" class="${c || ""}">${ic(i)}<span>${n}</span></button>`).join("")}</div><small>${t}</small></div>`,
+          )
+          .join("");
+        let tt;
+        const toast = (s) => {
+          const open =
+            document.querySelector("dialog[open]") ||
+            document.fullscreenElement ||
+            document.body;
+          open.append($("toast"));
+          $("toast").lastElementChild.textContent = s;
+          $("toast").classList.add("show");
+          clearTimeout(tt);
+          tt = setTimeout(() => $("toast").classList.remove("show"), 3800);
+        };
 
-// ---------- sample data ----------
-const B=['الأيمن','الأوسط','الأيسر'],R=['1','2','3'],S=['A','B','C','D','E','F'];
-const people=`د. سارة الشافعي|عميدة كلية
+        // ---------- sample data ----------
+        const B = ["الأيمن", "الأوسط", "الأيسر"],
+          R = ["1", "2", "3"],
+          S = ["A", "B", "C", "D", "E", "F"];
+        const people = `د. سارة الشافعي|عميدة كلية
 م. أحمد منصور|رئيس مجلس إدارة
 كريم البنا|مدير تنفيذي
 منى فهمي|مستشارة إعلامية
@@ -169,159 +1202,1118 @@ const people=`د. سارة الشافعي|عميدة كلية
 ياسر حلمي|مهندس صوت
 لمياء توفيق|منسقة فعاليات
 هاني بدر|مدير مبيعات
-إيمان صبري|باحثة`.split('\n').map((l,i)=>{const[name,job]=l.split('|');return{name,job,phone:'0105550'+String(1000+i*37)}});
-const blank=(o={})=>({name:'',phone:'',job:'',block:'',row:'',seat:'',inv:'',status:'',note:'',...o});
-const seed=()=>{const at=['الأوسط1A','الأوسط1B','الأوسط1C','الأوسط1D','الأيمن1A','الأيمن1B','الأيمن1C','الأيسر1A','الأيسر1B','الأوسط2B','الأوسط2C','الأيمن2A'];
- return people.slice(0,20).map((p,i)=>{const k=at[i],s=k?{block:k.slice(0,-2),row:k.at(-2),seat:k.at(-1),status:i<9?'approved':'pending'}:{};return blank({...p,...s,inv:k?String(1+i%3):'',note:{1:'يصل برفقة مساعد واحد',5:'مقعد قريب من الممر',13:'تحتاج مكانًا لكرسي متحرك بالقرب من المخرج'}[i]||''})})};
-let core=[['name','الاسم',190],['phone','الهاتف',125],['job','المنصب',155],['block','البلوك',95],['row','الصف',75],['seat','المقعد',80],['inv','الدعوات',80],['status','الحالة',115],['note','ملاحظات',210]].map(([prop,name,size])=>({prop,name,size})),extra=[];
-let rows=[],sel=null,wrap=false;
-const place={block:B,row:R,seat:S},must=new Set(['name','phone','block','row','seat']);
-const digits=s=>String(s??'').replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
-const pKey=s=>digits(s).replace(/\D/g,'').replace(/^(00)?20(?=1\d{9}$)/,'').replace(/^0(?=1\d{9}$)/,'');
-const nKey=s=>String(s??'').replace(/[\u064B-\u0652ـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,' ').trim();
-const gKey=r=>pKey(r.phone)+'|'+nKey(r.name),key=r=>r.block&&r.row&&r.seat?r.block+r.row+r.seat:'',label=r=>`${r.block} · ${r.row} / ${r.seat}`;
-// ten empty rows always wait under the last guest
-const SPARE=10,has=m=>allCols().some(c=>c.prop!='status'&&m[c.prop]),end=(l=rows)=>{let i=l.length;while(i&&!has(l[i-1]))i--;return i},filled=l=>l.filter(has).length;
-const pad=()=>{const n=end()+SPARE-rows.length;for(let i=0;i<n;i++)rows.push(blank());return n>0};
-const allCols=()=>[...core,...extra],letter=i=>String.fromCharCode(65+i);
+إيمان صبري|باحثة`
+          .split("\n")
+          .map((l, i) => {
+            const [name, job] = l.split("|");
+            return { name, job, phone: "0105550" + String(1000 + i * 37) };
+          });
+        const blank = (o = {}) => ({
+          name: "",
+          phone: "",
+          job: "",
+          block: "",
+          row: "",
+          seat: "",
+          inv: "",
+          status: "",
+          note: "",
+          ...o,
+        });
+        const seed = () => {
+          const at = [
+            "الأوسط1A",
+            "الأوسط1B",
+            "الأوسط1C",
+            "الأوسط1D",
+            "الأيمن1A",
+            "الأيمن1B",
+            "الأيمن1C",
+            "الأيسر1A",
+            "الأيسر1B",
+            "الأوسط2B",
+            "الأوسط2C",
+            "الأيمن2A",
+          ];
+          return people.slice(0, 20).map((p, i) => {
+            const k = at[i],
+              s = k
+                ? {
+                    block: k.slice(0, -2),
+                    row: k.at(-2),
+                    seat: k.at(-1),
+                    status: i < 9 ? "approved" : "pending",
+                  }
+                : {};
+            return blank({
+              ...p,
+              ...s,
+              inv: k ? String(1 + (i % 3)) : "",
+              note:
+                {
+                  1: "يصل برفقة مساعد واحد",
+                  5: "مقعد قريب من الممر",
+                  13: "تحتاج مكانًا لكرسي متحرك بالقرب من المخرج",
+                }[i] || "",
+            });
+          });
+        };
+        let core = [
+            ["name", "الاسم", 190],
+            ["phone", "الهاتف", 125],
+            ["job", "المنصب", 155],
+            ["block", "البلوك", 95],
+            ["row", "الصف", 75],
+            ["seat", "المقعد", 80],
+            ["inv", "الدعوات", 80],
+            ["status", "الحالة", 115],
+            ["note", "ملاحظات", 210],
+          ].map(([prop, name, size]) => ({ prop, name, size })),
+          extra = [];
+        let rows = [],
+          sel = null,
+          wrap = false;
+        const place = { block: B, row: R, seat: S },
+          must = new Set(["name", "phone", "block", "row", "seat"]);
+        const digits = (s) =>
+          String(s ?? "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+        const pKey = (s) =>
+          digits(s)
+            .replace(/\D/g, "")
+            .replace(/^(00)?20(?=1\d{9}$)/, "")
+            .replace(/^0(?=1\d{9}$)/, "");
+        const nKey = (s) =>
+          String(s ?? "")
+            .replace(/[\u064B-\u0652ـ]/g, "")
+            .replace(/[أإآ]/g, "ا")
+            .replace(/ة/g, "ه")
+            .replace(/ى/g, "ي")
+            .replace(/\s+/g, " ")
+            .trim();
+        const gKey = (r) => pKey(r.phone) + "|" + nKey(r.name),
+          key = (r) =>
+            r.block && r.row && r.seat ? r.block + r.row + r.seat : "",
+          label = (r) => `${r.block} · ${r.row} / ${r.seat}`;
+        // ten empty rows always wait under the last guest
+        const SPARE = 10,
+          has = (m) => allCols().some((c) => c.prop != "status" && m[c.prop]),
+          end = (l = rows) => {
+            let i = l.length;
+            while (i && !has(l[i - 1])) i--;
+            return i;
+          },
+          filled = (l) => l.filter(has).length;
+        const pad = () => {
+          const n = end() + SPARE - rows.length;
+          for (let i = 0; i < n; i++) rows.push(blank());
+          return n > 0;
+        };
+        const allCols = () => [...core, ...extra],
+          letter = (i) => String.fromCharCode(65 + i);
 
-// ---------- grid ----------
-const g=document.createElement('revo-grid');$('gridBox').append(g);
-Object.assign(g,{theme:'compact',rtl:true,range:true,rowHeaders:true,rowSize:30,applyOnClose:true,source:[]});
-// dropdown for block, row and seat; seats already taken are left out
-const options=(m,p)=>p=='block'?B:p=='row'?m.block?R:[]:m.block&&m.row?S.filter(s=>!rows.some(r=>r!=m&&key(r)==m.block+m.row+s)):[];
-const dropdown=(column,save,close)=>({element:null,editCell:null,componentDidRender(){const e=this.element;if(!e||e.dataset.up)return;e.dataset.up=1;e.focus();try{e.showPicker()}catch{}},
- render(h){const m=this.editCell.model,p=this.editCell.prop,o=options(m,p),now=m[p]||'';return h('select',{class:'sel',ref:e=>{if(e)this.element=e},onChange:e=>save(e.target.value=='-'?'':e.target.value),onBlur:()=>close(),onKeyDown:e=>{if(e.key!='Escape'&&e.key!='Tab')e.stopPropagation()}},
-  h('option',{value:'',disabled:true,selected:!now},o.length?'اختر':p=='row'?'اختر البلوك أولًا':'اختر الصف أولًا'),...o.map(v=>h('option',{value:v,selected:v==now},v)),...(now?[h('option',{value:'-'},'بدون مقعد')]:[]))}});
-// the sheet reads from the right, so when its width changes the right side is what stays in place
-const sheetW=()=>g.columns.reduce((n,c)=>n+c.size,0),view=()=>g.querySelector('revogr-viewport-scroll.rgCol');
-const setCols=()=>{const v=view(),gap=v&&g.columns.length?Math.max(0,sheetW()-v.clientWidth-v.scrollLeft):0;build();if(v){const fix=()=>g.scrollToCoordinate({x:Math.max(0,sheetW()-v.clientWidth-gap)});fix();requestAnimationFrame(fix)}};
-const build=()=>{const a=allCols(),used=a.slice(0,-1).reduce((n,c)=>n+c.size,0)+50;
- g.columns=a.map((c,i)=>({...c,size:i==a.length-1?Math.max(c.size,$('gridBox').clientWidth-used):c.size,sortable:false,readonly:c.prop=='status',
- columnTemplate:h=>h('span',{class:'hd'},h('i',{},letter(i)),h('b',{},c.name),h('u',{class:'grip',title:'اسحب لتغيير العرض',onPointerDown:e=>grip(e,c),onMouseDown:e=>{e.preventDefault();e.stopPropagation()},onClick:e=>e.stopPropagation()})),
- cellProperties:({model:m,rowIndex})=>({class:{fresh:fresh.has(m),blank:must.has(c.prop)&&!m[c.prop]&&has(m),pick:c.prop in place&&has(m),num:c.prop=='phone',c:/^(block|row|seat|inv)$/.test(c.prop)},...(c.prop in place&&{onClick:()=>g.setCellEdit(rowIndex,c.prop)})}),
- ...(c.prop in place&&{editor:dropdown}),
- ...(c.prop=='status'&&{cellTemplate:(h,{model:m})=>m.status=='pending'?h('button',{class:'st go',onClick:()=>approve([m])},'موافقة'):h('span',{class:'st '+(m.status?'ap':'no')},m.status?'معتمد':has(m)?'بدون مقعد':'')})}))};
-// The library puts its resize handle on the right edge even in RTL, so the sheet has its own on the left: drag left to widen
-let drag=0;function grip(e,c){e.preventDefault();e.stopPropagation();const x=e.clientX,w=g.querySelector(`.rgHeaderCell[data-rgcol="${px(allCols().indexOf(c))}"]`)?.offsetWidth||c.size;document.body.classList.add('sizing');
- const move=v=>{v.preventDefault();c.size=Math.max(50,Math.round(w+x-v.clientX));if(!drag)drag=requestAnimationFrame(()=>{drag=0;setCols()})},up=()=>{removeEventListener('pointermove',move);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);document.body.classList.remove('sizing')};
- addEventListener('pointermove',move);addEventListener('pointerup',up);addEventListener('pointercancel',up)}
-let lastW=0;const ro=new ResizeObserver(()=>{const w=$('gridBox').clientWidth;if(lastW&&Math.abs(w-lastW)>4)setCols();lastW=w});ro.observe($('gridBox'));
-const list=()=>{const q=nKey(digits($('search').value));return rows.filter(r=>!q||nKey(r.name).includes(q)||digits(r.phone).includes(q))};
-function show(){pad();g.source=list();sel=null;after()}
-const redraw=()=>{if(pad())g.source=list();else g.refresh('rgRow');after()};
-function after(){draw();$('bAll').disabled=!rows.some(r=>r.status=='pending'&&r.name);
- $('cAll').textContent=`(${filled(rows)})`;bar()}
+        // ---------- grid ----------
+        const g = document.createElement("revo-grid");
+        $("gridBox").append(g);
+        Object.assign(g, {
+          theme: "compact",
+          rtl: true,
+          range: true,
+          resize: true,
+          rowHeaders: true,
+          rowSize: 30,
+          applyOnClose: true,
+          source: [],
+        });
+        // dropdown for block, row and seat; seats already taken are left out
+        const options = (m, p) =>
+          p == "block"
+            ? B
+            : p == "row"
+              ? m.block
+                ? R
+                : []
+              : m.block && m.row
+                ? S.filter(
+                    (s) =>
+                      !rows.some(
+                        (r) => r != m && key(r) == m.block + m.row + s,
+                      ),
+                  )
+                : [];
+        const dropdown = (column, save, close) => ({
+          element: null,
+          editCell: null,
+          componentDidRender() {
+            const e = this.element;
+            if (!e || e.dataset.up) return;
+            e.dataset.up = 1;
+            e.focus();
+            try {
+              e.showPicker();
+            } catch {}
+          },
+          render(h) {
+            const m = this.editCell.model,
+              p = this.editCell.prop,
+              o = options(m, p),
+              now = m[p] || "";
+            return h(
+              "select",
+              {
+                class: "sel",
+                ref: (e) => {
+                  if (e) this.element = e;
+                },
+                onChange: (e) =>
+                  save(e.target.value == "-" ? "" : e.target.value),
+                onBlur: () => close(),
+                onKeyDown: (e) => {
+                  if (e.key != "Escape" && e.key != "Tab") e.stopPropagation();
+                },
+              },
+              h(
+                "option",
+                { value: "", disabled: true, selected: !now },
+                o.length
+                  ? "اختر"
+                  : p == "row"
+                    ? "اختر البلوك أولًا"
+                    : "اختر الصف أولًا",
+              ),
+              ...o.map((v) => h("option", { value: v, selected: v == now }, v)),
+              ...(now ? [h("option", { value: "-" }, "بدون مقعد")] : []),
+            );
+          },
+        });
+        // the sheet reads from the right, so when its width changes the right side is what stays in place
+        const sheetW = () => g.columns.reduce((n, c) => n + c.size, 0),
+          view = () => g.querySelector("revogr-viewport-scroll.rgCol");
+        const setCols = () => {
+          const v = view(),
+            gap =
+              v && g.columns.length
+                ? Math.max(0, sheetW() - v.clientWidth - v.scrollLeft)
+                : 0;
+          build();
+          if (v) {
+            const fix = () =>
+              g.scrollToCoordinate({
+                x: Math.max(0, sheetW() - v.clientWidth - gap),
+              });
+            fix();
+            requestAnimationFrame(fix);
+          }
+        };
+        const build = () => {
+          const a = allCols(),
+            used = a.slice(0, -1).reduce((n, c) => n + c.size, 0) + 50;
+          g.columns = a.map((c, i) => ({
+            ...c,
+            size:
+              i == a.length - 1
+                ? Math.max(c.size, $("gridBox").clientWidth - used)
+                : c.size,
+            sortable: false,
+            readonly: c.prop == "status",
+            columnTemplate: (h) =>
+              h(
+                "span",
+                { class: "hd" },
+                h("i", {}, letter(i)),
+                h("b", {}, c.name),
+              ),
+            cellProperties: ({ model: m, rowIndex }) => ({
+              class: {
+                fresh: fresh.has(m),
+                blank: must.has(c.prop) && !m[c.prop] && has(m),
+                pick: c.prop in place && has(m),
+                num: c.prop == "phone",
+                c: /^(block|row|seat|inv)$/.test(c.prop),
+              },
+              ...(c.prop in place && {
+                onClick: () => g.setCellEdit(rowIndex, c.prop),
+              }),
+            }),
+            ...(c.prop in place && { editor: dropdown }),
+            ...(c.prop == "status" && {
+              cellTemplate: (h, { model: m }) =>
+                m.status == "pending"
+                  ? h(
+                      "button",
+                      { class: "st go", onClick: () => approve([m]) },
+                      "موافقة",
+                    )
+                  : h(
+                      "span",
+                      { class: "st " + (m.status ? "ap" : "no") },
+                      m.status ? "معتمد" : has(m) ? "بدون مقعد" : "",
+                    ),
+            }),
+          }));
+        };
+        g.addEventListener("aftercolumnresize", (e) => {
+          for (const c of Object.values(e.detail)) {
+            const o = allCols().find((x) => x.prop == c.prop);
+            if (o && c.size) o.size = c.size;
+          }
+        });
+        let lastW = 0;
+        const ro = new ResizeObserver(() => {
+          const w = $("gridBox").clientWidth;
+          if (lastW && Math.abs(w - lastW) > 4) setCols();
+          lastW = w;
+        });
+        ro.observe($("gridBox"));
+        const list = () => {
+          const q = nKey(digits($("search").value));
+          return rows.filter(
+            (r) =>
+              !q || nKey(r.name).includes(q) || digits(r.phone).includes(q),
+          );
+        };
+        function show() {
+          pad();
+          g.source = list();
+          sel = null;
+          after();
+        }
+        const redraw = () => {
+          if (pad()) g.source = list();
+          else g.refresh("rgRow");
+          after();
+        };
+        function after() {
+          draw();
+          $("bAll").disabled = !rows.some(
+            (r) => r.status == "pending" && r.name,
+          );
+          $("cAll").textContent = `(${filled(rows)})`;
+          bar();
+        }
 
-// ---------- edits ----------
-function commit(ch){const done=[],set=(m,p,v)=>{if(m[p]===v)return;done.push({m,p});m[p]=v};const touched=new Set;let bad='';
- for(const{m,p,v}of ch){let x=String(v??'').trim();if(p=='status')continue;
-  if(place[p]){x=p=='block'?x.replace(/^(ال)?بلوك\s*/,''):digits(x).toUpperCase();if(x&&!place[p].includes(x)){bad=`«${x}» غير موجود في توزيع القاعة.`;continue}touched.add(m)}
-  if(p=='inv'){x=digits(x);if(x&&!/^\d+$/.test(x)){bad='يجب أن يكون عدد الدعوات عددًا صحيحًا لا يقل عن صفر.';continue}}
-  set(m,p,x)}
- for(const m of touched){const k=key(m),t=k&&rows.find(r=>r!=m&&key(r)==k);if(t){bad=`المقعد ${label(m)} محجوز لـ ${t.name}`;set(m,'seat','')}
-  if(done.some(d=>d.m==m&&d.p in place))set(m,'status',key(m)?'pending':'')}
- redraw();if(bad)toast(bad);return done.length}
-function setRows(next){rows=next;show()}
-function approve(l){if(l.some(m=>!m.name))return toast('اكتب اسم الضيف أولًا');l.forEach(m=>m.status='approved');redraw();toast(l.length==1?`تم اعتماد مقعد ${l[0].name}`:`تم اعتماد ${nS(l.length)}`)}
-const askIcon={danger:'triangle-alert',warning:'circle-alert',success:'circle-check'};
-function ask(kind,title,text,go,reason){const d=$('dAsk');d.dataset.k=kind;$('askI').innerHTML=ic(askIcon[kind]);$('askT').textContent=title;$('askP').textContent=text;$('askGo').textContent=go;$('askR').hidden=!reason;$('reason').selectedIndex=0;$('reasonN').value='';d.returnValue='';if(document.fullscreenElement)$('book').append(d);d.showModal();$(kind=='danger'?'askNo':'askGo').focus();return new Promise(y=>d.addEventListener('close',()=>y(d.returnValue=='ok'),{once:true}))}
-$('bAll').onclick=async()=>{const l=rows.filter(r=>r.status=='pending'&&r.name);if(await ask('success','هل تريد اعتماد جميع الحجوزات المعلقة؟',`سيتم اعتماد جميع الحجوزات المعلقة وعددها ${l.length}. هل تريد المتابعة؟`,'اعتماد الكل'))approve(l)};
-g.addEventListener('beforeedit',e=>{e.preventDefault();const{model:m,prop:p,val:v}=e.detail;if(v===undefined||p=='status')return;if(m.status=='approved'&&p in place&&!v)return release([m]);const ch=[{m,p,v}];
- if(p=='block'&&v!==m.block)ch.push({m,p:'row',v:''},{m,p:'seat',v:''});if(p=='row'&&v!==m.row)ch.push({m,p:'seat',v:''});commit(ch)});
-async function release(l){const had=l.filter(key),ok=had.filter(m=>m.status=='approved');if(!had.length)return toast(l.length==1?'هذا الضيف ليس لديه مقعد':'الصفوف المحددة ليس لها مقاعد');
- if(ok.length&&!await ask('warning',had.length==1?`إخلاء مقعد ${had[0].name}؟`:`إخلاء ${nS(had.length)}؟`,had.length==1?`المقعد ${label(had[0])} معتمد. سيبقى الضيف في الجدول بدون مقعد.`:`${ok.length==had.length?'كلها معتمدة':`منها ${nS(ok.length)} معتمدة`}، والسبب واحد للجميع. سيبقى الضيوف في الجدول بدون مقاعد.`,'إخلاء المقعد',1))return;
- commit(had.flatMap(m=>['block','row','seat'].map(p=>({m,p,v:''}))));toast((had.length==1?'تم إخلاء المقعد':`تم إخلاء ${nS(had.length)}`)+(ok.length?`. السبب: ${$('reason').value}`:''))}
-async function removeGuests(l){const real=l.filter(has),named=real.map(m=>m.name||'هذا الضيف');
- if(real.length&&!await ask('danger',real.length==1?'هل تريد حذف الضيف؟':`هل تريد حذف ${nG(real.length)}؟`,real.length==1?`سيؤدي حذف ${named[0]} إلى إزالة جميع بياناته ومقاعده في كل الفعاليات نهائيًا.`:`سيؤدي حذف ${named.slice(0,real.length>4?3:4).join('، ')}${real.length>4?` و${real.length-3} آخرين`:''} إلى إزالة جميع بياناتهم ومقاعدهم في كل الفعاليات نهائيًا.`,'حذف'))return;
- const gone=new Set(real.map(gKey)),kill=new Set(l);for(let i=people.length;i--;)if(gone.has(gKey(people[i])))people.splice(i,1);setRows(rows.filter(m=>!kill.has(m)));if(real.length)toast(real.length==1?'تم حذف الضيف':`تم حذف ${nG(real.length)}`)}
-g.addEventListener('beforerangeedit',e=>{e.preventDefault();const{data,models}=e.detail,ch=[];let held2=0;for(const i in data)for(const p in data[i])if(models[i]){if(models[i].status=='approved'&&p in place&&!data[i][p])held2++;else ch.push({m:models[i],p,v:data[i][p]})}commit(ch);if(held2)toast('المقعد المعتمد يُخلى من زر «إخلاء المقعد»')});
-// RevoGrid counts columns from the left even in RTL, so x is mirrored for paste, copy and focus
-const px=i=>allCols().length-1-i;
-g.addEventListener('beforecopyapply',e=>e.detail.data?.forEach?.(r=>r.reverse()));
-g.addEventListener('beforepasteapply',async e=>{e.preventDefault();const t=e.detail.parsed.filter(r=>r.some(c=>String(c).trim())),f=await g.getFocused(),s=await g.getSelectedRange();if(!f||!t.length)return;
- const vis=await g.getVisibleSource(),x=px(s?Math.max(s.x,s.x1):f.cell.x),y=s?Math.min(s.y,s.y1):f.cell.y,y2=s?Math.max(s.y,s.y1):y;
- if(t.length==1&&t[0].length==1)return over(t,vis,x,y); // one cell: plain paste, as in Excel
- if(vis[y]&&!has(vis[y]))return x?over(t,vis,x,y):bring(fromCells(t),rows.indexOf(vis[y])); // on an empty row there is nothing to ask
- const how=await askPaste(t.length,vis[y],vis[y2]);if(how=='over')over(t,vis,x,y);else if(how)bring(fromCells(t),how=='up'?rows.indexOf(vis[y]):rows.indexOf(vis[y2])+1)});
-function over(t,vis,x,y){const cols=allCols(),ch=[],add=[];t.forEach((l,i)=>{const m=vis[y+i],o={};l.forEach((v,j)=>{const p=cols[x+j]?.prop;if(!p||p=='status')return;if(m)ch.push({m,p,v});else o[p]=v});if(!m)add.push(blank(o))});if(ch.length)commit(ch);if(add.length)bring(add)}
-// pasted rows become guests: by header names when the first line is a header, otherwise in the sheet's own column order from A
-function fromCells(t){const cols=allCols(),names=[[/^(ال)?اسم|name/i,'name'],[/موبايل|هاتف|تليفون|phone|mobile/i,'phone'],[/منصب|وظيفه|position|title/i,'job'],[/بلوك|block/i,'block'],[/^(ال)?صف|^row/i,'row'],[/مقعد|كرسي|seat|column/i,'seat'],[/دعوات|invit/i,'inv'],[/حاله|status/i,'status'],[/ملاحظ|note/i,'note']];
- const hd=t[0].map(c=>names.find(([re])=>re.test(nKey(c)))?.[1]),has=hd.filter(Boolean).length>=2,map=has?hd:cols.map(c=>c.prop);
- return t.slice(has?1:0).map(l=>{const o={};l.forEach((v,j)=>{if(map[j]&&map[j]!='status')o[map[j]]=String(v)});return blank(o)})}
-let answer=null;function askPaste(n,a,b){const m=$('pasteMenu');answer?.(null);$('pmT').textContent=`لصق ${nR(n)}`;$('pmDown').textContent=b?.name?`تحت ${b.name}`:'تحت الصف المحدد';$('pmUp').textContent=a?.name?`فوق ${a.name}`:'فوق الصف المحدد';
- (document.fullscreenElement||document.body).append(m);m.hidden=false;const c=[...g.querySelectorAll(`.rgCell[data-rgrow="${sel?.y}"][data-rgcol="${px(sel?.i??0)}"]`)].at(-1)?.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;m.style.left=Math.max(12,Math.min(innerWidth-w-12,(c?.width?c.right:innerWidth/2)-w))+'px';m.style.top=Math.max(12,Math.min(innerHeight-h-12,(c?.height?c.bottom:innerHeight/2)+6))+'px';m.querySelector('[data-p]').focus();
- return new Promise(y=>answer=v=>{answer=null;m.hidden=true;y(v)})}
-$('pasteMenu').onclick=e=>{const b=e.target.closest('[data-p]');if(b)answer?.(b.dataset.p)};
-$('pasteMenu').onkeydown=e=>{e.stopPropagation();const l=[...$('pasteMenu').querySelectorAll('[data-p]')],i=l.indexOf(document.activeElement);if(e.key=='Escape')answer?.(null);if(/^Arrow(Up|Down)$/.test(e.key)){e.preventDefault();l[(i+(e.key=='ArrowDown'?1:l.length-1))%l.length].focus()}};
-document.addEventListener('pointerdown',e=>{if(answer&&!$('pasteMenu').contains(e.target))answer(null)},true);
-// a new row may bring a seat with it: keep it only if it exists in the hall and is free
-function clean(list){const used=new Set(rows.map(key).filter(Boolean));let lost=0;for(const r of list){for(const p in r)if(p!='status')r[p]=String(r[p]??'').trim();
- r.block=r.block.replace(/^(ال)?بلوك\s*/,'');r.row=digits(r.row);r.seat=digits(r.seat).toUpperCase();r.inv=digits(r.inv);if(!/^\d*$/.test(r.inv))r.inv='';for(const p in place)if(r[p]&&!place[p].includes(r[p]))r[p]='';
- if(!r.block)r.row='';if(!r.row)r.seat='';const k=key(r);if(k&&used.has(k)){r.seat='';lost++}else if(k)used.add(k);r.status=key(r)?'pending':''}return lost}
-// new names only: same phone and same name means the guest is already here
-function bring(list,at=end()){const seen=new Set(rows.map(gKey)),out=list.filter(r=>{const k=gKey(r);if(k=='|'||seen.has(k))return false;seen.add(k);return true}),dup=list.length-out.length,lost=clean(out);
- if(out.length){$('search').value='';fresh=new Set(out);clearTimeout(ft);ft=setTimeout(()=>{fresh=new Set;g.refresh('rgRow')},2600);setRows([...rows.slice(0,at),...out,...rows.slice(at)]);focusRow(out[0])}
- toast(out.length?`تمت إضافة ${nG(out.length)}${dup?`، وتجاوز المكرر (${dup})`:''}${lost?`، و${nS(lost)} محجوز بالفعل`:''}`:'كل الأسماء موجودة في الجدول بالفعل')}
-let fresh=new Set,ft;
-async function focusRow(m,i=0){await wait(90);const y=(await g.getVisibleSource()).indexOf(m);if(y<0)return;await g.scrollToRow(Math.max(0,y-3));await g.scrollToColumnIndex(px(i));await wait(60);await g.setCellsFocus({x:px(i),y},{x:px(i),y})}
+        // ---------- edits ----------
+        function commit(ch) {
+          const done = [],
+            set = (m, p, v) => {
+              if (m[p] === v) return;
+              done.push({ m, p });
+              m[p] = v;
+            };
+          const touched = new Set();
+          let bad = "";
+          for (const { m, p, v } of ch) {
+            let x = String(v ?? "").trim();
+            if (p == "status") continue;
+            if (place[p]) {
+              x =
+                p == "block"
+                  ? x.replace(/^(ال)?بلوك\s*/, "")
+                  : digits(x).toUpperCase();
+              if (x && !place[p].includes(x)) {
+                bad = `«${x}» غير موجود في توزيع القاعة.`;
+                continue;
+              }
+              touched.add(m);
+            }
+            if (p == "inv") {
+              x = digits(x);
+              if (x && !/^\d+$/.test(x)) {
+                bad = "يجب أن يكون عدد الدعوات عددًا صحيحًا لا يقل عن صفر.";
+                continue;
+              }
+            }
+            set(m, p, x);
+          }
+          for (const m of touched) {
+            const k = key(m),
+              t = k && rows.find((r) => r != m && key(r) == k);
+            if (t) {
+              bad = `المقعد ${label(m)} محجوز لـ ${t.name}`;
+              set(m, "seat", "");
+            }
+            if (done.some((d) => d.m == m && d.p in place))
+              set(m, "status", key(m) ? "pending" : "");
+          }
+          redraw();
+          if (bad) toast(bad);
+          return done.length;
+        }
+        function setRows(next) {
+          rows = next;
+          show();
+        }
+        function approve(l) {
+          if (l.some((m) => !m.name)) return toast("اكتب اسم الضيف أولًا");
+          l.forEach((m) => (m.status = "approved"));
+          redraw();
+          toast(
+            l.length == 1
+              ? `تم اعتماد مقعد ${l[0].name}`
+              : `تم اعتماد ${nS(l.length)}`,
+          );
+        }
+        const askIcon = {
+          danger: "triangle-alert",
+          warning: "circle-alert",
+          success: "circle-check",
+        };
+        function ask(kind, title, text, go, reason) {
+          const d = $("dAsk");
+          d.dataset.k = kind;
+          $("askI").innerHTML = ic(askIcon[kind]);
+          $("askT").textContent = title;
+          $("askP").textContent = text;
+          $("askGo").textContent = go;
+          $("askR").hidden = !reason;
+          $("reason").selectedIndex = 0;
+          $("reasonN").value = "";
+          d.returnValue = "";
+          if (document.fullscreenElement) $("book").append(d);
+          d.showModal();
+          $(kind == "danger" ? "askNo" : "askGo").focus();
+          return new Promise((y) =>
+            d.addEventListener("close", () => y(d.returnValue == "ok"), {
+              once: true,
+            }),
+          );
+        }
+        $("bAll").onclick = async () => {
+          const l = rows.filter((r) => r.status == "pending" && r.name);
+          if (
+            await ask(
+              "success",
+              "هل تريد اعتماد جميع الحجوزات المعلقة؟",
+              `سيتم اعتماد جميع الحجوزات المعلقة وعددها ${l.length}. هل تريد المتابعة؟`,
+              "اعتماد الكل",
+            )
+          )
+            approve(l);
+        };
+        g.addEventListener("beforeedit", (e) => {
+          e.preventDefault();
+          const { model: m, prop: p, val: v } = e.detail;
+          if (v === undefined || p == "status") return;
+          if (m.status == "approved" && p in place && !v) return release([m]);
+          const ch = [{ m, p, v }];
+          if (p == "block" && v !== m.block)
+            ch.push({ m, p: "row", v: "" }, { m, p: "seat", v: "" });
+          if (p == "row" && v !== m.row) ch.push({ m, p: "seat", v: "" });
+          commit(ch);
+        });
+        async function release(l) {
+          const had = l.filter(key),
+            ok = had.filter((m) => m.status == "approved");
+          if (!had.length)
+            return toast(
+              l.length == 1
+                ? "هذا الضيف ليس لديه مقعد"
+                : "الصفوف المحددة ليس لها مقاعد",
+            );
+          if (
+            ok.length &&
+            !(await ask(
+              "warning",
+              had.length == 1
+                ? `إخلاء مقعد ${had[0].name}؟`
+                : `إخلاء ${nS(had.length)}؟`,
+              had.length == 1
+                ? `المقعد ${label(had[0])} معتمد. سيبقى الضيف في الجدول بدون مقعد.`
+                : `${ok.length == had.length ? "كلها معتمدة" : `منها ${nS(ok.length)} معتمدة`}، والسبب واحد للجميع. سيبقى الضيوف في الجدول بدون مقاعد.`,
+              "إخلاء المقعد",
+              1,
+            ))
+          )
+            return;
+          commit(
+            had.flatMap((m) =>
+              ["block", "row", "seat"].map((p) => ({ m, p, v: "" })),
+            ),
+          );
+          toast(
+            (had.length == 1
+              ? "تم إخلاء المقعد"
+              : `تم إخلاء ${nS(had.length)}`) +
+              (ok.length ? `. السبب: ${$("reason").value}` : ""),
+          );
+        }
+        async function removeGuests(l) {
+          const real = l.filter(has),
+            named = real.map((m) => m.name || "هذا الضيف");
+          if (
+            real.length &&
+            !(await ask(
+              "danger",
+              real.length == 1
+                ? "هل تريد حذف الضيف؟"
+                : `هل تريد حذف ${nG(real.length)}؟`,
+              real.length == 1
+                ? `سيؤدي حذف ${named[0]} إلى إزالة جميع بياناته ومقاعده في كل الفعاليات نهائيًا.`
+                : `سيؤدي حذف ${named.slice(0, real.length > 4 ? 3 : 4).join("، ")}${real.length > 4 ? ` و${real.length - 3} آخرين` : ""} إلى إزالة جميع بياناتهم ومقاعدهم في كل الفعاليات نهائيًا.`,
+              "حذف",
+            ))
+          )
+            return;
+          const gone = new Set(real.map(gKey)),
+            kill = new Set(l);
+          for (let i = people.length; i--; )
+            if (gone.has(gKey(people[i]))) people.splice(i, 1);
+          setRows(rows.filter((m) => !kill.has(m)));
+          if (real.length)
+            toast(
+              real.length == 1 ? "تم حذف الضيف" : `تم حذف ${nG(real.length)}`,
+            );
+        }
+        g.addEventListener("beforerangeedit", (e) => {
+          e.preventDefault();
+          const { data, models } = e.detail,
+            ch = [];
+          let held2 = 0;
+          for (const i in data)
+            for (const p in data[i])
+              if (models[i]) {
+                if (models[i].status == "approved" && p in place && !data[i][p])
+                  held2++;
+                else ch.push({ m: models[i], p, v: data[i][p] });
+              }
+          commit(ch);
+          if (held2) toast("المقعد المعتمد يُخلى من زر «إخلاء المقعد»");
+        });
+        // RevoGrid counts columns from the left even in RTL, so x is mirrored for paste, copy and focus
+        const px = (i) => allCols().length - 1 - i;
+        g.addEventListener("beforecopyapply", (e) =>
+          e.detail.data?.forEach?.((r) => r.reverse()),
+        );
+        g.addEventListener("beforepasteapply", async (e) => {
+          e.preventDefault();
+          const t = e.detail.parsed.filter((r) =>
+              r.some((c) => String(c).trim()),
+            ),
+            f = await g.getFocused(),
+            s = await g.getSelectedRange();
+          if (!f || !t.length) return;
+          const vis = await g.getVisibleSource(),
+            x = px(s ? Math.max(s.x, s.x1) : f.cell.x),
+            y = s ? Math.min(s.y, s.y1) : f.cell.y,
+            y2 = s ? Math.max(s.y, s.y1) : y;
+          if (t.length == 1 && t[0].length == 1) return over(t, vis, x, y); // one cell: plain paste, as in Excel
+          if (vis[y] && !has(vis[y]))
+            return x
+              ? over(t, vis, x, y)
+              : bring(fromCells(t), rows.indexOf(vis[y])); // on an empty row there is nothing to ask
+          const how = await askPaste(t.length, vis[y], vis[y2]);
+          if (how == "over") over(t, vis, x, y);
+          else if (how)
+            bring(
+              fromCells(t),
+              how == "up" ? rows.indexOf(vis[y]) : rows.indexOf(vis[y2]) + 1,
+            );
+        });
+        function over(t, vis, x, y) {
+          const cols = allCols(),
+            ch = [],
+            add = [];
+          t.forEach((l, i) => {
+            const m = vis[y + i],
+              o = {};
+            l.forEach((v, j) => {
+              const p = cols[x + j]?.prop;
+              if (!p || p == "status") return;
+              if (m) ch.push({ m, p, v });
+              else o[p] = v;
+            });
+            if (!m) add.push(blank(o));
+          });
+          if (ch.length) commit(ch);
+          if (add.length) bring(add);
+        }
+        // pasted rows become guests: by header names when the first line is a header, otherwise in the sheet's own column order from A
+        function fromCells(t) {
+          const cols = allCols(),
+            names = [
+              [/^(ال)?اسم|name/i, "name"],
+              [/موبايل|هاتف|تليفون|phone|mobile/i, "phone"],
+              [/منصب|وظيفه|position|title/i, "job"],
+              [/بلوك|block/i, "block"],
+              [/^(ال)?صف|^row/i, "row"],
+              [/مقعد|كرسي|seat|column/i, "seat"],
+              [/دعوات|invit/i, "inv"],
+              [/حاله|status/i, "status"],
+              [/ملاحظ|note/i, "note"],
+            ];
+          const hd = t[0].map(
+              (c) => names.find(([re]) => re.test(nKey(c)))?.[1],
+            ),
+            has = hd.filter(Boolean).length >= 2,
+            map = has ? hd : cols.map((c) => c.prop);
+          return t.slice(has ? 1 : 0).map((l) => {
+            const o = {};
+            l.forEach((v, j) => {
+              if (map[j] && map[j] != "status") o[map[j]] = String(v);
+            });
+            return blank(o);
+          });
+        }
+        let answer = null;
+        function askPaste(n, a, b) {
+          const m = $("pasteMenu");
+          answer?.(null);
+          $("pmT").textContent = `لصق ${nR(n)}`;
+          $("pmDown").textContent = b?.name
+            ? `تحت ${b.name}`
+            : "تحت الصف المحدد";
+          $("pmUp").textContent = a?.name ? `فوق ${a.name}` : "فوق الصف المحدد";
+          (document.fullscreenElement || document.body).append(m);
+          m.hidden = false;
+          const c = [
+              ...g.querySelectorAll(
+                `.rgCell[data-rgrow="${sel?.y}"][data-rgcol="${px(sel?.i ?? 0)}"]`,
+              ),
+            ]
+              .at(-1)
+              ?.getBoundingClientRect(),
+            w = m.offsetWidth,
+            h = m.offsetHeight;
+          m.style.left =
+            Math.max(
+              12,
+              Math.min(
+                innerWidth - w - 12,
+                (c?.width ? c.right : innerWidth / 2) - w,
+              ),
+            ) + "px";
+          m.style.top =
+            Math.max(
+              12,
+              Math.min(
+                innerHeight - h - 12,
+                (c?.height ? c.bottom : innerHeight / 2) + 6,
+              ),
+            ) + "px";
+          m.querySelector("[data-p]").focus();
+          return new Promise(
+            (y) =>
+              (answer = (v) => {
+                answer = null;
+                m.hidden = true;
+                y(v);
+              }),
+          );
+        }
+        $("pasteMenu").onclick = (e) => {
+          const b = e.target.closest("[data-p]");
+          if (b) answer?.(b.dataset.p);
+        };
+        $("pasteMenu").onkeydown = (e) => {
+          e.stopPropagation();
+          const l = [...$("pasteMenu").querySelectorAll("[data-p]")],
+            i = l.indexOf(document.activeElement);
+          if (e.key == "Escape") answer?.(null);
+          if (/^Arrow(Up|Down)$/.test(e.key)) {
+            e.preventDefault();
+            l[
+              (i + (e.key == "ArrowDown" ? 1 : l.length - 1)) % l.length
+            ].focus();
+          }
+        };
+        document.addEventListener(
+          "pointerdown",
+          (e) => {
+            if (answer && !$("pasteMenu").contains(e.target)) answer(null);
+          },
+          true,
+        );
+        // a new row may bring a seat with it: keep it only if it exists in the hall and is free
+        function clean(list) {
+          const used = new Set(rows.map(key).filter(Boolean));
+          let lost = 0;
+          for (const r of list) {
+            for (const p in r)
+              if (p != "status") r[p] = String(r[p] ?? "").trim();
+            r.block = r.block.replace(/^(ال)?بلوك\s*/, "");
+            r.row = digits(r.row);
+            r.seat = digits(r.seat).toUpperCase();
+            r.inv = digits(r.inv);
+            if (!/^\d*$/.test(r.inv)) r.inv = "";
+            for (const p in place)
+              if (r[p] && !place[p].includes(r[p])) r[p] = "";
+            if (!r.block) r.row = "";
+            if (!r.row) r.seat = "";
+            const k = key(r);
+            if (k && used.has(k)) {
+              r.seat = "";
+              lost++;
+            } else if (k) used.add(k);
+            r.status = key(r) ? "pending" : "";
+          }
+          return lost;
+        }
+        // new names only: same phone and same name means the guest is already here
+        function bring(list, at = end()) {
+          const seen = new Set(rows.map(gKey)),
+            out = list.filter((r) => {
+              const k = gKey(r);
+              if (k == "|" || seen.has(k)) return false;
+              seen.add(k);
+              return true;
+            }),
+            dup = list.length - out.length,
+            lost = clean(out);
+          if (out.length) {
+            $("search").value = "";
+            fresh = new Set(out);
+            clearTimeout(ft);
+            ft = setTimeout(() => {
+              fresh = new Set();
+              g.refresh("rgRow");
+            }, 2600);
+            setRows([...rows.slice(0, at), ...out, ...rows.slice(at)]);
+            focusRow(out[0]);
+          }
+          toast(
+            out.length
+              ? `تمت إضافة ${nG(out.length)}${dup ? `، وتجاوز المكرر (${dup})` : ""}${lost ? `، و${nS(lost)} محجوز بالفعل` : ""}`
+              : "كل الأسماء موجودة في الجدول بالفعل",
+          );
+        }
+        let fresh = new Set(),
+          ft;
+        async function focusRow(m, i = 0) {
+          await wait(90);
+          const y = (await g.getVisibleSource()).indexOf(m);
+          if (y < 0) return;
+          await g.scrollToRow(Math.max(0, y - 3));
+          await g.scrollToColumnIndex(px(i));
+          await wait(60);
+          await g.setCellsFocus({ x: px(i), y }, { x: px(i), y });
+        }
 
-// ---------- name box, formula bar, status ----------
-g.addEventListener('afterfocus',async()=>{const f=await g.getFocused();sel=f?.model?{m:f.model,i:px(f.cell.x),y:f.cell.y}:null;bar()});
-let rt;g.addEventListener('setrange',()=>{clearTimeout(rt);rt=setTimeout(count,60)});
-async function count(){const s=await g.getSelectedRange(),n=s?(Math.abs(s.x1-s.x)+1)*(Math.abs(s.y1-s.y)+1):1;$('stat').textContent=n>1?`الخلايا المحددة: ${n}`:`جاهز · ${nG(filled(g.source))}`}
-function bar(){const e=$('fx'),c=sel&&allCols()[sel.i];$('nameBox').textContent=c?letter(sel.i)+(sel.y+1):'';e.disabled=!c||c.prop=='status'||c.prop in place;if(document.activeElement!=e)e.value=c?c.prop=='status'?{pending:'قيد الانتظار',approved:'معتمد'}[sel.m.status]||'':sel.m[c.prop]??'':'';count()}
-$('fx').onchange=e=>sel&&commit([{m:sel.m,p:allCols()[sel.i].prop,v:e.target.value}]);$('fx').onkeydown=e=>{e.stopPropagation();if(e.key=='Enter')e.target.blur()};
+        // ---------- name box, formula bar, status ----------
+        g.addEventListener("afterfocus", async () => {
+          const f = await g.getFocused();
+          sel = f?.model ? { m: f.model, i: px(f.cell.x), y: f.cell.y } : null;
+          bar();
+        });
+        let rt;
+        g.addEventListener("setrange", () => {
+          clearTimeout(rt);
+          rt = setTimeout(count, 60);
+        });
+        async function count() {
+          const s = await g.getSelectedRange(),
+            n = s ? (Math.abs(s.x1 - s.x) + 1) * (Math.abs(s.y1 - s.y) + 1) : 1;
+          $("stat").textContent =
+            n > 1 ? `الخلايا المحددة: ${n}` : `جاهز · ${nG(filled(g.source))}`;
+        }
+        function bar() {
+          const e = $("fx"),
+            c = sel && allCols()[sel.i];
+          $("nameBox").textContent = c ? letter(sel.i) + (sel.y + 1) : "";
+          e.disabled = !c || c.prop == "status" || c.prop in place;
+          if (document.activeElement != e)
+            e.value = c
+              ? c.prop == "status"
+                ? { pending: "قيد الانتظار", approved: "معتمد" }[
+                    sel.m.status
+                  ] || ""
+                : (sel.m[c.prop] ?? "")
+              : "";
+          count();
+        }
+        $("fx").onchange = (e) =>
+          sel &&
+          commit([{ m: sel.m, p: allCols()[sel.i].prop, v: e.target.value }]);
+        $("fx").onkeydown = (e) => {
+          e.stopPropagation();
+          if (e.key == "Enter") e.target.blur();
+        };
 
-// ---------- seat totals ----------
-function draw(){let on=0,w=0;for(const r of rows)if(key(r))r.status=='approved'?on++:w++;$('cOn').textContent=on;$('cWait').textContent=w;$('cFree').textContent=B.length*R.length*S.length-on-w}
+        // ---------- seat totals ----------
+        function draw() {
+          let on = 0,
+            w = 0;
+          for (const r of rows) if (key(r)) r.status == "approved" ? on++ : w++;
+          $("cOn").textContent = on;
+          $("cWait").textContent = w;
+          $("cFree").textContent = B.length * R.length * S.length - on - w;
+        }
 
-// ---------- ribbon ----------
-$('bRow').onclick=()=>{const m=blank(),i=sel?rows.indexOf(sel.m)+1:end();$('search').value='';setRows([...rows.slice(0,i),m,...rows.slice(i)]);focusRow(m)};
-// the grid drops its range once focus leaves it, so the range is read on press, before the click
-let held=null;for(const[id,go]of[['bRel',release],['bDel',removeGuests]]){$(id).addEventListener('pointerdown',()=>{held=g.getSelectedRange()});
- $(id).onclick=async()=>{const s=await held;held=null;if(!sel)return toast('اختر خلية في صف الضيف أولًا');const vis=await g.getVisibleSource(),a=s?Math.min(s.y,s.y1):sel.y,b=s?Math.max(s.y,s.y1):sel.y;go(sel.y>=a&&sel.y<=b?vis.slice(a,b+1):[sel.m])}}
-$('bAuto').onclick=()=>{const used=new Set(rows.map(key)),free=R.flatMap(r=>[B[1],B[0],B[2]].flatMap(b=>S.map(s=>[b,r,s]))).filter(k=>!used.has(k.join(''))),ch=[],ks=[];for(const m of rows){if(!free.length)break;if(!m.name||key(m))continue;const k=free.shift();ks.push(k.join(''));ch.push({m,p:'block',v:k[0]},{m,p:'row',v:k[1]},{m,p:'seat',v:k[2]})}
- if(!ks.length)return toast('كل الضيوف لديهم مقاعد');commit(ch);toast(`تم تسكين ${nG(ks.length)}، بانتظار الاعتماد`)};
-$('bWrap').onclick=()=>{wrap=!wrap;g.classList.toggle('wrap',wrap);g.rowSize=wrap?50:30;$('bWrap').setAttribute('aria-pressed',wrap)};
-const full=on=>{$('book').classList.toggle('full',on);$('bFull').innerHTML=ic(on?'minimize-2':'maximize-2')+`<span>${on?'الحجم الطبيعي':'ملء الشاشة'}</span>`;if(on)$('book').requestFullscreen?.().catch(()=>{});else if(document.fullscreenElement)document.exitFullscreen()};
-$('bFull').onclick=()=>full(!$('book').classList.contains('full'));document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement)full(false)});
-document.addEventListener('keydown',e=>{if(e.key=='Escape'&&!document.querySelector('dialog[open]')&&!e.target.closest?.('revogr-edit')&&$('book').classList.contains('full'))full(false);});
-let st;$('search').oninput=()=>{clearTimeout(st);st=setTimeout(show,120)};
+        // ---------- ribbon ----------
+        $("bRow").onclick = () => {
+          const m = blank(),
+            i = sel ? rows.indexOf(sel.m) + 1 : end();
+          $("search").value = "";
+          setRows([...rows.slice(0, i), m, ...rows.slice(i)]);
+          focusRow(m);
+        };
+        // the grid drops its range once focus leaves it, so the range is read on press, before the click
+        let held = null;
+        for (const [id, go] of [
+          ["bRel", release],
+          ["bDel", removeGuests],
+        ]) {
+          $(id).addEventListener("pointerdown", () => {
+            held = g.getSelectedRange();
+          });
+          $(id).onclick = async () => {
+            const s = await held;
+            held = null;
+            if (!sel) return toast("اختر خلية في صف الضيف أولًا");
+            const vis = await g.getVisibleSource(),
+              a = s ? Math.min(s.y, s.y1) : sel.y,
+              b = s ? Math.max(s.y, s.y1) : sel.y;
+            go(sel.y >= a && sel.y <= b ? vis.slice(a, b + 1) : [sel.m]);
+          };
+        }
+        function autoSeat(l) {
+          const used = new Set(rows.map(key)),
+            free = R.flatMap((r) =>
+              [B[1], B[0], B[2]].flatMap((b) => S.map((s) => [b, r, s])),
+            ).filter((k) => !used.has(k.join(""))),
+            ch = [];
+          let n = 0;
+          for (const m of l) {
+            if (!free.length) break;
+            if (!m.name || key(m)) continue;
+            const k = free.shift();
+            n++;
+            ch.push(
+              { m, p: "block", v: k[0] },
+              { m, p: "row", v: k[1] },
+              { m, p: "seat", v: k[2] },
+            );
+          }
+          if (n) commit(ch);
+          return n;
+        }
+        $("bAuto").onclick = () => {
+          const n = autoSeat(rows);
+          toast(
+            n
+              ? `تم تسكين ${nG(n)}، بانتظار الاعتماد`
+              : rows.some((m) => m.name && !key(m))
+                ? "لا توجد مقاعد متاحة"
+                : "كل الضيوف لديهم مقاعد",
+          );
+        };
+        $("bWrap").onclick = () => {
+          wrap = !wrap;
+          g.classList.toggle("wrap", wrap);
+          g.rowSize = wrap ? 50 : 30;
+          $("bWrap").setAttribute("aria-pressed", wrap);
+        };
+        const full = (on) => {
+          $("book").classList.toggle("full", on);
+          $("bFull").innerHTML =
+            ic(on ? "minimize-2" : "maximize-2") +
+            `<span>${on ? "الحجم الطبيعي" : "ملء الشاشة"}</span>`;
+          if (on)
+            $("book")
+              .requestFullscreen?.()
+              .catch(() => {});
+          else if (document.fullscreenElement) document.exitFullscreen();
+        };
+        $("bFull").onclick = () => full(!$("book").classList.contains("full"));
+        document.addEventListener("fullscreenchange", () => {
+          if (!document.fullscreenElement) full(false);
+        });
+        document.addEventListener("keydown", (e) => {
+          if (
+            e.key == "Escape" &&
+            !document.querySelector("dialog[open]") &&
+            !e.target.closest?.("revogr-edit") &&
+            $("book").classList.contains("full")
+          )
+            full(false);
+        });
+        let st;
+        $("search").oninput = () => {
+          clearTimeout(st);
+          st = setTimeout(show, 120);
+        };
 
-// ---------- dialogs ----------
-const open=id=>{if(document.fullscreenElement)$('book').append($(id));$(id).showModal()};document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-const picked=new Set,here=()=>new Set(rows.map(gKey));
-function drawPick(){const q=nKey(digits($('pickQ').value)),h=here(),l=people.map((p,i)=>[p,i]).filter(([p])=>nKey(p.name+' '+p.job+' '+p.phone).includes(q)).sort((a,b)=>h.has(gKey(a[0]))-h.has(gKey(b[0])));
- $('list').innerHTML=l.map(([p,i])=>{const x=h.has(gKey(p));return`<label class="${x?'in':''}"><input type="checkbox" data-i="${i}" ${x?'disabled':''} ${picked.has(i)?'checked':''}><span>${esc(p.name)}<small>${esc(p.job)} · <bdi>${p.phone}</bdi></small></span>${x?'<em class="badge" style="background:var(--muted);font-style:normal">في الجدول</em>':''}</label>`}).join('')||'<p style="padding:20px;text-align:center">لم يتم العثور على ضيوف.</p>';
- const can=l.filter(([p])=>!h.has(gKey(p)));$('pickAll').disabled=!can.length;$('pickAll').checked=can.length>0&&can.every(([,i])=>picked.has(i));$('pickAll').onchange=e=>{can.forEach(([,i])=>e.target.checked?picked.add(i):picked.delete(i));drawPick()};
- $('pickGo').disabled=!picked.size;$('pickGo').textContent=picked.size?`إضافة المحدد (${picked.size})`:'إضافة المحدد'}
-$('bPick').onclick=()=>{picked.clear();$('pickQ').value='';drawPick();open('dPick')};$('pickQ').oninput=drawPick;
-$('list').onchange=e=>{const i=+e.target.dataset.i;e.target.checked?picked.add(i):picked.delete(i);const y=$('list').scrollTop;drawPick();$('list').scrollTop=y};
-$('pickGo').onclick=()=>{$('dPick').close();bring([...picked].sort((a,b)=>a-b).map(i=>blank(people[i])))};
-const toGuests=t=>{const hd=(t[0]||[]).map(nKey),f=re=>hd.findIndex(h=>re.test(h));let a=f(/^(ال)?اسم|name/i),b=f(/موبايل|هاتف|phone|mobile/i),c=f(/منصب|وظيفه|position|title/i);const h=a>=0||b>=0;if(!h)[a,b,c]=[0,1,2];return t.slice(h?1:0).map(l=>blank({name:String(l[a]??'').trim(),phone:String(l[b]??'').trim(),job:String(l[c]??'').trim()}))};
-const parse=(s,typed)=>s.replace(/^\ufeff/,'').split(/\r?\n/).filter(l=>l.trim()).map(l=>l.split(l.includes('\t')?'\t':typed&&l.includes(':')?':':/[,;،]/).map(c=>c.replace(/^"|"$/g,'').trim()));
-let spot=null;$('bPaste').onclick=()=>{spot=sel?.m;$('where').innerHTML=(spot?`<option value="1">تحت ${esc(spot.name||'الصف المحدد')}</option><option value="0">فوق ${esc(spot.name||'الصف المحدد')}</option>`:'')+'<option value="end">في آخر الجدول</option>';open('dPaste')};
-$('pasteGo').onclick=()=>{$('dPaste').close();const w=$('where').value;bring(fromCells(parse($('pasteT').value,true)),w=='end'?undefined:rows.indexOf(spot)+ +w)};
-async function load(f){if(!f)return;try{let t;if(/\.xlsx?$/i.test(f.name)){if(!window.XLSX)await new Promise((y,n)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js';s.onload=y;s.onerror=n;document.head.append(s)});const w=XLSX.read(await f.arrayBuffer());t=XLSX.utils.sheet_to_json(w.Sheets[w.SheetNames[0]],{header:1,raw:false}).map(r=>Array.from(r,c=>c??''))}else t=parse(await f.text());bring(toGuests(t))}catch{toast('تعذرت قراءة الملف. اختر ملف XLSX أو CSV.')}}
-$('bFile').onclick=()=>$('file').click();$('file').onchange=e=>{load(e.target.files[0]);e.target.value=''};addEventListener('dragover',e=>e.preventDefault());addEventListener('drop',e=>{if(e.dataTransfer.files[0]){e.preventDefault();load(e.dataTransfer.files[0])}});
-let draft=[];const drawCols=()=>{$('cols').innerHTML=draft.map((c,i)=>`<div class="colR"><input id="col${i}" data-i="${i}" value="${esc(c.name)}" aria-label="اسم العمود"><button class="btn" data-del="${i}" aria-label="حذف عمود ${esc(c.name)}" title="حذف العمود">${ic('trash-2')}</button></div>`).join('')||'<p class="none">لا توجد أعمدة إضافية بعد.</p>'};
-$('cols').oninput=e=>draft[e.target.dataset.i].name=e.target.value;$('cols').onclick=e=>{const b=e.target.closest('[data-del]');if(b){draft.splice(b.dataset.del,1);drawCols()}};
-$('bCols').onclick=()=>{draft=extra.map(c=>({...c}));drawCols();open('dCols')};$('colAdd').onclick=()=>{draft.push({prop:'x'+Date.now(),name:'عمود جديد',size:150});drawCols();$('col'+(draft.length-1)).select()};
-$('colGo').onclick=async()=>{const gone=extra.filter(c=>!draft.some(d=>d.prop==c.prop)),n=gone.reduce((a,c)=>a+rows.filter(m=>m[c.prop]).length,0);
- if(n&&!await ask('danger',gone.length==1?`هل تريد حذف عمود «${gone[0].name}»؟`:'هل تريد حذف هذه الأعمدة؟',`سيتم حذف البيانات المكتوبة فيه نهائيًا (${n}).`,'حذف'))return;
- for(const c of gone)for(const m of rows)delete m[c.prop];extra=draft.map(c=>({...c,name:c.name.trim()||'عمود'}));sel=null;setCols();redraw();$('dCols').close()};
-// platform colour, applied the way the platform applies it
-const presets=['#0E8A57','#2563EB','#7C3AED','#C2410C','#BE185D','#4A0A1B'];let color=presets[0];
-function theme(c){if(!/^#[\da-f]{6}$/i.test(c))return;color=c;const[r,gr,b]=[1,3,5].map(i=>{const v=parseInt(c.slice(i,i+2),16)/255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}),l=.2126*r+.7152*gr+.0722*b,s=document.documentElement.style;s.setProperty('--brand',c);s.setProperty('--primary-foreground',1.05/(l+.05)>=(l+.05)/.05?'#ffffff':'#10231a');try{localStorage.setItem('brand',c)}catch{}
- $('swatch').innerHTML=presets.map(p=>`<button style="background:${p}" aria-label="${p}" aria-pressed="${p.toLowerCase()==c.toLowerCase()}" data-c="${p}"></button>`).join('')+`<input type="color" id="anyC" aria-label="لون آخر" value="${c}">`}
-$('swatch').onclick=e=>e.target.dataset.c&&theme(e.target.dataset.c);$('swatch').addEventListener('change',e=>theme(e.target.value));$('bTheme').onclick=()=>open('dTheme');
-let saved='';try{saved=localStorage.getItem('brand')||''}catch{}theme(/^#[\da-f]{6}$/i.test(saved)?saved:presets[0]);
+        // ---------- dialogs ----------
+        const open = (id) => {
+          if (document.fullscreenElement) $("book").append($(id));
+          $(id).showModal();
+        };
+        document
+          .querySelectorAll("[data-x]")
+          .forEach((b) => (b.onclick = () => b.closest("dialog").close()));
+        const picked = new Set(),
+          here = () => new Set(rows.map(gKey));
+        function drawPick() {
+          const q = nKey(digits($("pickQ").value)),
+            h = here(),
+            l = people
+              .map((p, i) => [p, i])
+              .filter(([p]) =>
+                nKey(p.name + " " + p.job + " " + p.phone).includes(q),
+              )
+              .sort((a, b) => h.has(gKey(a[0])) - h.has(gKey(b[0])));
+          $("list").innerHTML =
+            l
+              .map(([p, i]) => {
+                const x = h.has(gKey(p));
+                return `<label class="${x ? "in" : ""}"><input type="checkbox" data-i="${i}" ${x ? "disabled" : ""} ${picked.has(i) ? "checked" : ""}><span>${esc(p.name)}<small>${esc(p.job)} · <bdi>${p.phone}</bdi></small></span>${x ? '<em class="badge" style="background:var(--muted);font-style:normal">في الجدول</em>' : ""}</label>`;
+              })
+              .join("") ||
+            '<p style="padding:20px;text-align:center">لم يتم العثور على ضيوف.</p>';
+          const can = l.filter(([p]) => !h.has(gKey(p)));
+          $("pickAll").disabled = !can.length;
+          $("pickAll").checked =
+            can.length > 0 && can.every(([, i]) => picked.has(i));
+          $("pickAll").onchange = (e) => {
+            can.forEach(([, i]) =>
+              e.target.checked ? picked.add(i) : picked.delete(i),
+            );
+            drawPick();
+          };
+          $("pickGo").disabled = $("pickSeat").disabled = !picked.size;
+          $("pickGo").textContent = picked.size
+            ? `إضافة المحدد (${picked.size})`
+            : "إضافة المحدد";
+        }
+        $("bPick").onclick = () => {
+          picked.clear();
+          $("pickQ").value = "";
+          drawPick();
+          open("dPick");
+        };
+        $("pickQ").oninput = drawPick;
+        $("list").onchange = (e) => {
+          const i = +e.target.dataset.i;
+          e.target.checked ? picked.add(i) : picked.delete(i);
+          const y = $("list").scrollTop;
+          drawPick();
+          $("list").scrollTop = y;
+        };
+        const chosen = () =>
+          [...picked].sort((a, b) => a - b).map((i) => blank(people[i]));
+        $("pickGo").onclick = () => {
+          $("dPick").close();
+          bring(chosen());
+        };
+        $("pickSeat").onclick = () => {
+          $("dPick").close();
+          const l = chosen(),
+            all = l.length;
+          bring(l);
+          const n = autoSeat(l);
+          toast(
+            n == all
+              ? `تمت إضافة وتسكين ${nG(all)}، بانتظار الاعتماد`
+              : n
+                ? `تمت إضافة ${nG(all)}، وتسكين ${n} فقط لعدم وجود مقاعد كافية`
+                : `تمت إضافة ${nG(all)} بدون مقاعد، لا توجد مقاعد متاحة`,
+          );
+        };
+        const toGuests = (t) => {
+          const hd = (t[0] || []).map(nKey),
+            f = (re) => hd.findIndex((h) => re.test(h));
+          let a = f(/^(ال)?اسم|name/i),
+            b = f(/موبايل|هاتف|phone|mobile/i),
+            c = f(/منصب|وظيفه|position|title/i);
+          const h = a >= 0 || b >= 0;
+          if (!h) [a, b, c] = [0, 1, 2];
+          return t
+            .slice(h ? 1 : 0)
+            .map((l) =>
+              blank({
+                name: String(l[a] ?? "").trim(),
+                phone: String(l[b] ?? "").trim(),
+                job: String(l[c] ?? "").trim(),
+              }),
+            );
+        };
+        const parse = (s, typed) =>
+          s
+            .replace(/^\ufeff/, "")
+            .split(/\r?\n/)
+            .filter((l) => l.trim())
+            .map((l) =>
+              l
+                .split(
+                  l.includes("\t")
+                    ? "\t"
+                    : typed && l.includes(":")
+                      ? ":"
+                      : /[,;،]/,
+                )
+                .map((c) => c.replace(/^"|"$/g, "").trim()),
+            );
+        let spot = null;
+        $("bPaste").onclick = () => {
+          spot = sel?.m;
+          $("where").innerHTML =
+            (spot
+              ? `<option value="1">تحت ${esc(spot.name || "الصف المحدد")}</option><option value="0">فوق ${esc(spot.name || "الصف المحدد")}</option>`
+              : "") + '<option value="end">في آخر الجدول</option>';
+          open("dPaste");
+        };
+        $("pasteGo").onclick = () => {
+          $("dPaste").close();
+          const w = $("where").value;
+          bring(
+            fromCells(parse($("pasteT").value, true)),
+            w == "end" ? undefined : rows.indexOf(spot) + +w,
+          );
+        };
+        async function load(f) {
+          if (!f) return;
+          try {
+            let t;
+            if (/\.xlsx?$/i.test(f.name)) {
+              if (!window.XLSX)
+                await new Promise((y, n) => {
+                  const s = document.createElement("script");
+                  s.src =
+                    "https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js";
+                  s.onload = y;
+                  s.onerror = n;
+                  document.head.append(s);
+                });
+              const w = XLSX.read(await f.arrayBuffer());
+              t = XLSX.utils
+                .sheet_to_json(w.Sheets[w.SheetNames[0]], {
+                  header: 1,
+                  raw: false,
+                })
+                .map((r) => Array.from(r, (c) => c ?? ""));
+            } else t = parse(await f.text());
+            bring(toGuests(t));
+          } catch {
+            toast("تعذرت قراءة الملف. اختر ملف XLSX أو CSV.");
+          }
+        }
+        $("bFile").onclick = () => $("file").click();
+        $("file").onchange = (e) => {
+          load(e.target.files[0]);
+          e.target.value = "";
+        };
+        addEventListener("dragover", (e) => e.preventDefault());
+        addEventListener("drop", (e) => {
+          if (e.dataTransfer.files[0]) {
+            e.preventDefault();
+            load(e.dataTransfer.files[0]);
+          }
+        });
+        let draft = [];
+        const drawCols = () => {
+          $("cols").innerHTML =
+            draft
+              .map(
+                (c, i) =>
+                  `<div class="colR"><input id="col${i}" data-i="${i}" value="${esc(c.name)}" aria-label="اسم العمود"><button class="btn" data-del="${i}" aria-label="حذف عمود ${esc(c.name)}" title="حذف العمود">${ic("trash-2")}</button></div>`,
+              )
+              .join("") || '<p class="none">لا توجد أعمدة إضافية بعد.</p>';
+        };
+        $("cols").oninput = (e) =>
+          (draft[e.target.dataset.i].name = e.target.value);
+        $("cols").onclick = (e) => {
+          const b = e.target.closest("[data-del]");
+          if (b) {
+            draft.splice(b.dataset.del, 1);
+            drawCols();
+          }
+        };
+        $("bCols").onclick = () => {
+          draft = extra.map((c) => ({ ...c }));
+          drawCols();
+          open("dCols");
+        };
+        $("colAdd").onclick = () => {
+          draft.push({ prop: "x" + Date.now(), name: "عمود جديد", size: 150 });
+          drawCols();
+          $("col" + (draft.length - 1)).select();
+        };
+        $("colGo").onclick = async () => {
+          const gone = extra.filter(
+              (c) => !draft.some((d) => d.prop == c.prop),
+            ),
+            n = gone.reduce(
+              (a, c) => a + rows.filter((m) => m[c.prop]).length,
+              0,
+            );
+          if (
+            n &&
+            !(await ask(
+              "danger",
+              gone.length == 1
+                ? `هل تريد حذف عمود «${gone[0].name}»؟`
+                : "هل تريد حذف هذه الأعمدة؟",
+              `سيتم حذف البيانات المكتوبة فيه نهائيًا (${n}).`,
+              "حذف",
+            ))
+          )
+            return;
+          for (const c of gone) for (const m of rows) delete m[c.prop];
+          extra = draft.map((c) => ({ ...c, name: c.name.trim() || "عمود" }));
+          sel = null;
+          setCols();
+          redraw();
+          $("dCols").close();
+        };
+        // platform colour, applied the way the platform applies it
+        const presets = [
+          "#0E8A57",
+          "#2563EB",
+          "#7C3AED",
+          "#C2410C",
+          "#BE185D",
+          "#4A0A1B",
+        ];
+        let color = presets[0];
+        function theme(c) {
+          if (!/^#[\da-f]{6}$/i.test(c)) return;
+          color = c;
+          const [r, gr, b] = [1, 3, 5].map((i) => {
+              const v = parseInt(c.slice(i, i + 2), 16) / 255;
+              return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+            }),
+            l = 0.2126 * r + 0.7152 * gr + 0.0722 * b,
+            s = document.documentElement.style;
+          s.setProperty("--brand", c);
+          s.setProperty(
+            "--primary-foreground",
+            1.05 / (l + 0.05) >= (l + 0.05) / 0.05 ? "#ffffff" : "#10231a",
+          );
+          try {
+            localStorage.setItem("brand", c);
+          } catch {}
+          $("swatch").innerHTML =
+            presets
+              .map(
+                (p) =>
+                  `<button style="background:${p}" aria-label="${p}" aria-pressed="${p.toLowerCase() == c.toLowerCase()}" data-c="${p}"></button>`,
+              )
+              .join("") +
+            `<input type="color" id="anyC" aria-label="لون آخر" value="${c}">`;
+        }
+        $("swatch").onclick = (e) =>
+          e.target.dataset.c && theme(e.target.dataset.c);
+        $("swatch").addEventListener("change", (e) => theme(e.target.value));
+        $("bTheme").onclick = () => open("dTheme");
+        let saved = "";
+        try {
+          saved = localStorage.getItem("brand") || "";
+        } catch {}
+        theme(/^#[\da-f]{6}$/i.test(saved) ? saved : presets[0]);
 
-// ---------- start ----------
-const hot=window.claude?.hot;async function start(d){await customElements.whenDefined('revo-grid');await g.componentOnReady?.();if(d?.extra)extra=d.extra.filter(c=>c.prop!='note');rows=d?.rows||seed();setCols();show();for(const t of[250,800])setTimeout(()=>g.scrollToColumnIndex(px(0)),t)}
-hot?.snapshot?.(()=>({rows,extra}));hot?.ready?hot.ready(start):start(hot?.data);
-}
-</script>
-</body>
+        // ---------- start ----------
+        const hot = window.claude?.hot;
+        async function start(d) {
+          await customElements.whenDefined("revo-grid");
+          await g.componentOnReady?.();
+          if (d?.extra) extra = d.extra.filter((c) => c.prop != "note");
+          rows = d?.rows || seed();
+          setCols();
+          show();
+          for (const t of [250, 800])
+            setTimeout(() => g.scrollToColumnIndex(px(0)), t);
+        }
+        hot?.snapshot?.(() => ({ rows, extra }));
+        hot?.ready ? hot.ready(start) : start(hot?.data);
+      }
+    </script>
+  </body>
 </html>
